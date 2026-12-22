@@ -19,7 +19,8 @@ two players each one uses their own (`lee_mandos`, 0x5692).
 ![Hole 1, complete](imagenes/partida.gif)
 
 Hole 1 in three strokes, one under par, with nothing touched: the cartridge runs on our Z80 and `tools/guion.py`
-works out every shot from the rules in the listing. This is the 18th, a par 5:
+works out every shot from the rules in the listing. This is the 18th, a par 5. In this GIF and in
+several of those below, the hole is reached directly, by changing the pointer to its data in RAM:
 
 ![Hole 18, complete](imagenes/partida_18.gif)
 
@@ -108,7 +109,7 @@ at that point OVER TIMES comes up and those are written down (0x73A6).
 [![The scorecard](imagenes/tarjeta.png)](imagenes/tarjeta_1x1.png)
 
 The scorecard comes up after hole 9 and after hole 18, except in match play. This is the one from a whole game played by the script:
-51 strokes, 21 under par. In the GIF the strokes were put in RAM (0xE901) so as not to repeat the game. The best score starts at 72,
+51 strokes, 21 under par. In the GIF the strokes were put in RAM (0xE901), and the scoreboard in VRAM, so as not to repeat the game. The best score starts at 72,
 the par of the course, and is lost when you switch off.
 
 ## With two players

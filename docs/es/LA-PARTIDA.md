@@ -19,7 +19,8 @@ dos jugadores cada uno usa el suyo (`lee_mandos`, 0x5692).
 ![El hoyo 1 entero](../imagenes/partida.gif)
 
 El hoyo 1 en tres golpes, uno bajo par, sin tocar nada: el cartucho corre en nuestro Z80 y `tools/guion.py`
-calcula cada golpe con las reglas del listado. Este es el 18, un par 5:
+calcula cada golpe con las reglas del listado. Este es el 18, un par 5. En esta GIF y en
+varias de las de abajo se va directamente al hoyo, cambiando en la RAM el puntero a sus datos:
 
 ![El hoyo 18 entero](../imagenes/partida_18.gif)
 
@@ -108,7 +109,7 @@ al llegar ahí sale OVER TIMES y se apuntan esos (0x73A6).
 [![La tarjeta](../imagenes/tarjeta.png)](../imagenes/tarjeta_1x1.png)
 
 La tarjeta sale tras el hoyo 9 y tras el 18, menos en match play. Esta es la de una partida entera del guion:
-51 golpes, 21 bajo par. En la GIF, los golpes se han puesto en la RAM (0xE901) para no repetir la partida. El mejor resultado empieza en 72,
+51 golpes, 21 bajo par. En la GIF, los golpes se han puesto en la RAM (0xE901), y el marcador en la VRAM, para no repetir la partida. El mejor resultado empieza en 72,
 el par del campo, y se pierde al apagar.
 
 ## Con dos jugadores
