@@ -1,0 +1,98 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Golf - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Mini Golf">
+  <p class="claim">Dieciocho hoyos, trece palos, viento, b&uacute;nkers y lagos en 16 KB, desmontados y comentados enteros. Un juego que dibuja cada hoyo con curvas y luego mira el color de la pantalla para saber d&oacute;nde ha ca&iacute;do la bola; las reglas del vuelo, del viento y de las cuestas, tan claras que un guion juega los hoyos sin fallar un punto; una bola que a veces bota en el agua, una opci&oacute;n escondida en la portada y dos Pac-Man. Todas las im&aacute;genes y los sonidos salen de leer la ROM o de ejecutarla.</p>
+  <p class="ficha">Namcot - <b>(c) 1985</b> - Cartucho de <b>16 KB</b> - <b>MSX</b> - Volcado <b>d2bf2769...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas.</b> Cada imagen sale de <b>leer la ROM</b> o de <b>ejecutarla</b> en un Z80 escrito en Python; el t&iacute;tulo, los 18 hoyos, los 18 greens y la tarjeta le&iacute;dos de la ROM coinciden byte a byte con lo que pinta el cartucho.</p>
+<nav><a href="LA-PARTIDA.html">La partida</a><a href="LOS-HOYOS.html">Los hoyos</a><a href="LOS-GREENS.html">Los greens</a><a href="LOS-DIBUJOS.html">Los dibujos</a><a href="LOS-TEXTOS.html">Los textos</a><a href="EL-SONIDO.html">El sonido</a><span style="opacity:.35">|</span><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>El cartucho en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>620</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>47,9 %</b><span>del listado comentado</span></div><div class="cifra"><b>11.206</b><span>bytes de código</span></div><div class="cifra"><b>5.178</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="LA-PARTIDA.html">La partida</a>: los tres modos, los palos, el viento y el efecto, d&oacute;nde cae la bola, el resultado y los dos jugadores, con hoyos jugados en nuestro emulador.</li><li><a href="LOS-HOYOS.html">Los hoyos</a>: los 18 dibujados desde la ROM, y c&oacute;mo se dibuja uno.</li><li><a href="LOS-GREENS.html">Los greens</a>: los 18 con sus cuestas, y lo que hace el agujero.</li><li><a href="LOS-DIBUJOS.html">Los dibujos</a>: la bola en siete tama&ntilde;os, las 76 flechas, el campo y las letras.</li><li><a href="LOS-TEXTOS.html">Los textos</a>: todos los textos de la ROM, traducidos.</li><li><a href="EL-SONIDO.html">El sonido</a>: los siete sonidos, en MP3.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a>: la bola que bota en el agua, el SELECT escondido, el ganador que no da tiempo a leer, un viento de cero que empuja.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: rehacer la ROM, la pantalla como mapa, el golpe por pasos, la RAM y las herramientas.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Namcot, y la imagen del cartucho no se distribuye.</p></footer>

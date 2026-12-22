@@ -1,0 +1,3158 @@
+D 0x4000 0x4010 cabecera  Cabecera del cartucho: AB, INIT 0x4011
+D 0x4010 0x4011 byte_suelto  Un 0x0C entre la cabecera y el INIT: no lo lee nadie
+D 0x4076 0x407E registros_vdp  Los registros 0-7 del VDP (0x4030): SCREEN 2, nombres 0x3C00, colores 0x0000, patrones 0x2000, atributos 0x3F00, sprites en 0x1800 de 16x16; R1 = 0x82, con la pantalla apagada y sin interrupcion
+D 0x40D7 0x410C textos_menu  "SELECT GAME MODE", "ONE  PLAYER", "STROKE PLAY" y "MATCH  PLAY", cada uno hasta una "z" (0x7A)
+D 0x4238 0x423B modos  El estado de cada modo (0xE09F): 0x28 un jugador (el 2 ya ha acabado siempre), 0x40 dos a golpes, 0xC0 dos a hoyos
+D 0x4587 0x45A7 dibujo_copa  La copa de un arbol, 16x16 (media columna de 16 bytes y la otra media)
+F 0x4587 16
+D 0x45A7 0x45C7 dibujo_tronco  El tronco, 16x16
+F 0x45A7 16
+D 0x45C7 0x45E7 dibujo_pino  La copa del pino, 16x16
+F 0x45C7 16
+D 0x4885 0x48BD textos_titulo  El logotipo de namcot (ocho caracteres), "PRESENTS", "(C) 1985 NAMCO LTD." y "ALL RIGHTS RESERVED"; la "J" se ve como un punto y la "!" como el (C)
+F 0x4885 9,9,20,20
+D 0x48BD 0x48CC texto_push  "PUSH SPACE KEY"
+D 0x48CC 0x48E2 colores_titulo  Los colores del titulo (0x481D): pagina de la VRAM, cuantas paginas y el color; acaba en 0
+F 0x48CC 3
+D 0x48E2 0x48E5 colores_sobra  Tres bytes detras del final de la lista: 0x06, 0x21, 0; no los lee nadie
+D 0x48ED 0x49C8 trazos_titulo  Las letras grandes MINI GOLF del titulo como dibujos de lineas: puntos (fila, columna); un 0 levanta el lapiz y 0xFF acaba
+F 0x48ED 16
+D 0x49C8 0x49D1 rellenos_titulo  Desde donde se rellena cada letra cerrada, cuatro puntos (fila, columna); acaba en 0
+F 0x49C8 2
+D 0x4E26 0x4E76 letras_numeros  Las cifras 0-9, 8x8
+F 0x4E26 8
+D 0x4E76 0x4E7E letra_pacman  El Pac-Man que marca la opcion del menu
+D 0x4E7E 0x4F56 letras  El punto y las letras A-Z; en el hueco de la J hay otro punto y en el de la Q una "m"
+F 0x4E7E 8
+D 0x4F56 0x4FA6 letras_namcot  Un espacio, el (C) y los ocho trozos del logotipo de namcot
+F 0x4F56 8
+D 0x4FA6 0x4FE6 dibujo_green  El green en el mapa del hoyo, 32x16 en dos mitades
+F 0x4FA6 16
+D 0x4FE6 0x5006 dibujo_salida  La salida, 16x16
+F 0x4FE6 16
+D 0x5006 0x5106 dibujos_bunker  Los cuatro bunkers: el 1 y el 3 de 32x16, el 2 y el 4 de 16x32
+F 0x5006 16
+D 0x5106 0x5306 dibujos_agua  Los cuatro lagos, 32x32; el tercero es un Pac-Man, y solo sale en el hoyo 11
+F 0x5106 16
+D 0x5306 0x536E letras_marco  Los trozos del marco de los golpes y de los rotulos, caracteres 0x90-0x9C
+F 0x5306 8
+D 0x536E 0x53EE letras_panel  Los trozos de la derecha del panel, caracteres 0xA0-0xAF
+F 0x536E 8
+D 0x53EE 0x54AE panel  Los nombres de las seis filas del panel de arriba, 32 por fila
+F 0x53EE 32
+D 0x54AE 0x54C6 letras_signos  El "+", la "?" y el "-", caracteres 0x2B-0x2D
+F 0x54AE 8
+D 0x54C6 0x55A6 sprites_bola  La bola, siete tamanos segun la altura, 16x16; sus 16 primeros bytes se cargan tambien como los caracteres 0x2E y 0x2F: el punto de "OB." es la bola
+F 0x54C6 16
+D 0x55A6 0x5626 sprites_sombra  Cuatro sprites de 16x16, los dibujos 0x28 a 0x34: la sombra segun la altura; por encima de 24 no hay
+F 0x55A6 16
+D 0x5626 0x5686 sprites_agua_bandera  Tres sprites de 16x16: la bola que salpica (0x44 y 0x48) y la bandera (0x4C)
+F 0x5626 16
+D 0x573C 0x574C tabla_rumbos  El rumbo de cada combinacion de cursores: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, 8 ninguno
+F 0x573C 8
+D 0x574C 0x577C dibujos_efecto  Los seis dibujos del efecto: dos a la izquierda, recto, dos a la derecha y hacia atras
+F 0x574C 8
+D 0x5C25 0x5C32 alcance_palos  Lo que manda cada palo con toda la fuerza, en puntos: PT 14, SW 29, PW 27, hierros 45 a 73, W5 86, W3 95, W1 105
+D 0x5C32 0x5C45 coseno  Los pasos que valen 255 puntos en cada angulo, del 1 al 19: 255 en horizontal y vertical, 180 en diagonal
+D 0x5C45 0x5C52 altura_palos  La altura de cada palo, en 56avos: PT 0, SW 255, PW 50, hierros 153 a 88, W5 74, W3 66, W1 56
+D 0x5CA8 0x5CB0 sentido_cuadrante  Hacia donde se va en cada cuadrante: columnas y filas, 0xFF es -1
+F 0x5CA8 2
+D 0x5DDC 0x5E49 muestras_pasos  Cada cuantos pasos se avanza en el otro eje, para los 19 angulos; cada muestra acaba en 0xFF y se repite
+D 0x5EE5 0x5EED colores_terreno  Los colores de la VRAM que se reconocen: negro (8), verde medio (7), verde oscuro (6), rojo oscuro (5), amarillo claro (4), verde claro (3), azul oscuro (2), gris (1)
+D 0x5EED 0x5EFE texto_agua  "INTO WATERHAZARD "
+D 0x5EFE 0x5F0F texto_penalty  "PENALTY +1"
+D 0x5F0F 0x5F20 texto_ob  "OB. PENALTY +1"
+D 0x6047 0x6057 ocho_vecinos  El paseo por los ocho puntos de alrededor, cada uno desde el anterior (columna, fila), del bit 7 al 0
+F 0x6047 2
+D 0x611D 0x612E texto_espera  "WAIT A MOMENT"
+D 0x61F3 0x61F9 texto_1p_2p  "1P" y "2P", el rotulo del que tira
+F 0x61F3 3
+D 0x64C8 0x64D9 texto_ganador  "WINNER IS PLAYER 1"
+D 0x64D9 0x64EA texto_desempate  "ENTER PLAY OFF"
+D 0x659B 0x65AC texto_hoyo_para  "THIS HOLE FOR 1P"
+D 0x65AC 0x65BD texto_hoyo_empate  "THIS HOLE IS DRAW"
+D 0x65BD 0x65CE texto_chip_in  "CHIP IN"
+D 0x665F 0x668A textos_terreno  "INTO BUNKER", "ON FAIRWAY", "ON ROUGH" y "UNDER TREE"
+F 0x665F 12,11,9,11
+D 0x66C6 0x66D7 texto_hoyo_en_uno  "HOLE IN ONE"
+D 0x66D7 0x66E8 texto_felicidades  "CONGRATULATIONS"
+D 0x673D 0x674E texto_fin  "GAME OVER"
+D 0x6809 0x681A texto_palo  "SELECT CLUB"
+D 0x681A 0x6834 nombres_palos  Los nombres de los trece palos: PT, SW, PW, I9 a I3, W5, W3 y W1 (la cifra detras)
+F 0x681A 2
+D 0x69BC 0x69C9 distancias_palos  Hasta que distancia al hoyo se propone cada palo, en puntos
+D 0x69C9 0x69CD rumbos_base  La direccion horizontal de la que se parte en cada cuadrante: 38, 1, 39, 76
+D 0x69F9 0x6A5B sonidos  Los siete sonidos: los registros 0-13 del PSG de cada uno
+F 0x69F9 14
+D 0x6B2D 0x6B35 signos_flecha  Si la flecha va hacia la derecha y si va hacia abajo, en cada cuadrante
+F 0x6B2D 4
+D 0x6B35 0x6B3D origen_flecha  De donde sale la flecha en cada cuadrante (columna, fila)
+F 0x6B35 2
+D 0x6B3D 0x6B63 puntas_flecha  Lo que mide la flecha en cada angulo (columnas, filas): 15 puntos de largo
+F 0x6B3D 2
+D 0x6B63 0x6B74 texto_direccion  "SELECT DIRECTION"
+D 0x6CD7 0x6CE8 texto_fuerza  "SELECT POWER"
+D 0x6EB8 0x6ED6 contorno_green  El contorno del green grande, 15 puntos (fila, columna)
+F 0x6EB8 10
+D 0x6ED6 0x6ED9 texto_pt  "PT", el palo del green
+D 0x719D 0x71AE texto_bola_buena  "HIS BALL IS OK ?"
+D 0x728A 0x7296 dibujo_agujero  El agujero en el green, 16 puntos de ancho y 6 de alto
+F 0x728A 2
+D 0x72BE 0x72D9 hueco_green  Cuantos bytes se limpian y cuantos se saltan en las 14 filas de caracteres del green
+F 0x72BE 2
+D 0x743A 0x743F texto_even  "EVEN"
+D 0x743F 0x74C7 textos_resultado  "NICE ALBATROSS", "NICE EAGLE", "NICE BIRDIE", "NICE PAR", "BOGEY", "DOUBLE BOGEY", "TRIPLE BOGEY" y "FIGHT", 17 caracteres cada uno
+F 0x743F 17
+D 0x74F7 0x7508 texto_demasiados  "OVER TIMES"
+D 0x7622 0x7642 dibujos_cuesta  Las cuatro flechas de las cuestas: izquierda, arriba, derecha y abajo
+F 0x7622 8
+D 0x7712 0x7716 corte_agujero  Desde que direccion la bola que roza el agujero gira hacia un lado o hacia el otro, segun por donde lo pasa
+D 0x7716 0x7717 marca_principio  Un 0xFE delante del primer hoyo; el desempate cuenta los 0xFE hacia atras, pero no llega hasta aqui
+D 0x7C4D 0x7C4E marca_final  Un 0xFC detras del ultimo hoyo: no lo mira nadie
+D 0x7C57 0x7C60 cartel_fin  "GAME OVER" para la tarjeta
+D 0x7C60 0x7C69 cartel_mitad  "HALF TIME" para la tarjeta
+D 0x7C69 0x7C72 cartel_desempate  "PLAY OFF" para la tarjeta
+D 0x7C72 0x7C80 cartel_pulsa  "PUSH SPACE KEY" para la tarjeta
+D 0x7F5A 0x7F69 cabecera_tarjeta  La cabecera de la tarjeta: "Hole Par" con dibujos propios (0xF0-0xF8), "1P" y "2P"
+D 0x7F69 0x7F82 textos_tarjeta  "OUT", "IN", "TOTAL" y "BEST SCORE"
+F 0x7F69 4,4,6,11
+D 0x7F82 0x7FCA letras_tarjeta  Los nueve caracteres de "Hole" y "Par" de la tarjeta, 0xF0-0xF8
+F 0x7F82 8
+D 0x7FF4 0x8000 relleno  12 bytes a 0xFF: es lo que quedaba libre
+D 0x7717 0x775A hoyo_1  Hoyo 1: par 4, 341 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7717 4,14,14,11,6,4,4,2,8
+D 0x775A 0x775C cuestas_1  Las cuestas del green del hoyo 1: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+D 0x775C 0x779F hoyo_2  Hoyo 2: par 4, 322 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x775C 4,14,14,13,6,7,1,2,6
+D 0x779F 0x77AD cuestas_2  Las cuestas del green del hoyo 2: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x779F 12,2
+D 0x77AD 0x77E9 hoyo_3  Hoyo 3: par 5, 503 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x77AD 4,14,14,7,6,10,1,2,2
+D 0x77E9 0x77F5 cuestas_3  Las cuestas del green del hoyo 3: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x77E9 10,2
+D 0x77F5 0x782A hoyo_4  Hoyo 4: par 3, 161 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x77F5 4,14,9,6,7,7,2,4
+D 0x782A 0x7838 cuestas_4  Las cuestas del green del hoyo 4: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x782A 12,2
+D 0x7838 0x7872 hoyo_5  Hoyo 5: par 4, 288 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7838 4,14,14,5,6,7,4,2,2
+D 0x7872 0x7882 cuestas_5  Las cuestas del green del hoyo 5: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7872 14,2
+D 0x7882 0x78C9 hoyo_6  Hoyo 6: par 4, 311 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7882 4,14,14,3,6,7,1,2,20
+D 0x78C9 0x78D9 cuestas_6  Las cuestas del green del hoyo 6: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x78C9 14,2
+D 0x78D9 0x7919 hoyo_7  Hoyo 7: par 5, 487 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x78D9 4,14,14,1,6,10,7,2,6
+D 0x7919 0x7929 cuestas_7  Las cuestas del green del hoyo 7: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7919 14,2
+D 0x7929 0x796A hoyo_8  Hoyo 8: par 3, 151 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7929 4,14,14,1,6,4,16,2,4
+D 0x796A 0x797A cuestas_8  Las cuestas del green del hoyo 8: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x796A 14,2
+D 0x797A 0x79A5 hoyo_9  Hoyo 9: par 4, 292 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x797A 4,14,7,6,1,7,2,2
+D 0x79A5 0x79B1 cuestas_9  Las cuestas del green del hoyo 9: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x79A5 10,2
+D 0x79B1 0x79F0 hoyo_10  Hoyo 10: par 4, 242 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x79B1 4,14,14,7,6,4,10,2,2
+D 0x79F0 0x7A02 cuestas_10  Las cuestas del green del hoyo 10: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x79F0 16,2
+D 0x7A02 0x7A53 hoyo_11  Hoyo 11: par 5, 559 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7A02 4,14,14,14,5,6,10,4,2,8
+D 0x7A53 0x7A63 cuestas_11  Las cuestas del green del hoyo 11: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7A53 14,2
+D 0x7A63 0x7A9B hoyo_12  Hoyo 12: par 4, 295 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7A63 4,13,6,10,13,2,8
+D 0x7A9B 0x7AA9 cuestas_12  Las cuestas del green del hoyo 12: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7A9B 12,2
+D 0x7AA9 0x7AE0 hoyo_13  Hoyo 13: par 4, 353 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7AA9 4,14,13,6,13,1,2,2
+D 0x7AE0 0x7AF2 cuestas_13  Las cuestas del green del hoyo 13: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7AE0 16,2
+D 0x7AF2 0x7B1E hoyo_14  Hoyo 14: par 3, 158 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7AF2 4,11,6,4,13,2,4
+D 0x7B1E 0x7B34 cuestas_14  Las cuestas del green del hoyo 14: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7B1E 20,2
+D 0x7B34 0x7B73 hoyo_15  Hoyo 15: par 4, 300 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7B34 4,14,5,6,1,25,2,6
+D 0x7B73 0x7B83 cuestas_15  Las cuestas del green del hoyo 15: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7B73 14,2
+D 0x7B83 0x7BC5 hoyo_16  Hoyo 16: par 4, 338 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7B83 4,14,14,5,6,10,1,2,10
+D 0x7BC5 0x7BD5 cuestas_16  Las cuestas del green del hoyo 16: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7BC5 14,2
+D 0x7BD5 0x7BFD hoyo_17  Hoyo 17: par 3, 175 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7BD5 4,13,6,1,10,2,4
+D 0x7BFD 0x7C13 cuestas_17  Las cuestas del green del hoyo 17: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7BFD 20,2
+D 0x7C13 0x7C3D hoyo_18  Hoyo 18: par 5, 445 metros, contorno, relleno, salida, green, bunkers, agua, el pino y los demas arboles; acaba en 0xFF 0xFE
+F 0x7C13 4,14,3,6,7,4,2,2
+D 0x7C3D 0x7C4D cuestas_18  Las cuestas del green del hoyo 18: hacia donde baja (1 izquierda, 2 arriba, 3 derecha, 4 abajo) y donde (columna y fila, 4 bits cada una); acaba en 0xFF 0xFE
+F 0x7C3D 14,2
+B 0x4011 ===== ARRANQUE =====
+L 0x4011 arranque  INIT: el cartucho tambien en la pagina 2, los registros del VDP, el PSG callado y la RAM de trabajo a cero
+C 0x4011 la pila, justo debajo de los datos del hoyo
+C 0x4014 que ranura tiene cada pagina
+C 0x4017 la de la pagina 1, donde esta el cartucho
+C 0x4019 dos bits
+C 0x401B el numero de ranura a BC
+C 0x401E EXPTBL: si esa ranura esta expandida
+C 0x4022 el bit 7 al numero de ranura
+C 0x4024 SLTTBL esta cuatro bytes detras
+C 0x4027 las subranuras
+C 0x4028 la de la pagina 1
+C 0x402A la ranura completa para la BIOS
+C 0x402B la pagina 2: la misma ranura
+C 0x4030 los ocho registros
+C 0x4033 B = 8 registros, C = 0 el primero
+L 0x4036 arranque_vdp  Un registro del VDP
+C 0x4037 su valor
+C 0x403D el siguiente
+C 0x4040 los tres tonos abiertos, el ruido cerrado
+C 0x4042 el registro 7, el mezclador
+C 0x4044 distinto de 0: el turno manda en que mando se lee
+C 0x404A las dos semillas del azar a cero
+C 0x4050 0xE000-0xE0FF a cero
+C 0x405D 72 golpes
+C 0x4062 la portada
+L 0x4065 borra_sprites  Los 32 sprites fuera de la pantalla: 0xBF en los 128 bytes de atributos
+C 0x406B los otros 127
+C 0x406E fila 191
+B 0x407E ===== UTILIDADES =====
+L 0x407E espera  Espera B veces 0x380 vueltas de un bucle: 7 milesimas y media cada una
+C 0x4081 otra
+L 0x4084 espera_1  Una espera
+C 0x4086 896 vueltas
+L 0x4089 espera_vuelta  Contar hacia abajo
+C 0x408C hasta cero
+L 0x4091 pinta_cielo  El color A en los 1.024 primeros bytes: las cuatro filas de arriba
+C 0x4094 1.024 bytes
+L 0x409B borra_seis_filas  Las seis primeras filas de nombres, a espacios
+C 0x409E 192 casillas
+C 0x40A1 el espacio de las letras ASCII
+L 0x40A7 pinta_campo  El color A en las 18 filas de abajo, donde va el campo, y sigue con 0x40B0
+C 0x40AA 4.608 bytes
+L 0x40B0 llena_campo  Todos los puntos del campo encendidos: es lo de fuera de la calle
+C 0x40B3 4.608 bytes
+C 0x40B6 los ocho puntos
+L 0x40BC manda_sprites  Los atributos de los sprites, de la RAM a la VRAM 0x3F00
+C 0x40C2 128 bytes
+L 0x40C9 pinta_texto  Un texto en IX, hasta la "z" (0x7A), a la casilla HL
+C 0x40C9 una letra
+C 0x40CC IX queda detras, para el texto siguiente
+C 0x40CE la "z" es el final
+C 0x40D1 a la VRAM
+C 0x40D4 la casilla de al lado
+B 0x410C ===== PORTADA Y MENU =====
+L 0x410C portada  Vuelve aqui al acabar cada partida: letras, portada, espera el boton y menu
+C 0x410C los patrones de los tres tercios
+C 0x410F 6.144 bytes
+C 0x4112 a cero
+C 0x411C el punto, las letras y lo que sigue
+C 0x411F desde el caracter 0x40
+C 0x4122 32 caracteres
+C 0x4128 las cifras
+C 0x412B desde el caracter 0x30, su sitio en ASCII
+C 0x412E y el Pac-Man del menu detras
+C 0x4134 las cifras otra vez
+C 0x4137 desde el caracter 0
+C 0x4140 las letras A-F
+C 0x4143 desde el caracter 0x0A
+C 0x414C el espacio, el (C) y el logotipo de namcot
+C 0x414F desde el caracter 0x20
+C 0x4152 12 caracteres
+C 0x4158 los tres tercios de la pantalla
+C 0x415B los nombres
+L 0x415E portada_nombres  Cada casilla con su caracter: 0 a 255 en cada tercio
+C 0x4162 el siguiente
+C 0x4163 256 veces
+C 0x4167 la pantalla del titulo
+C 0x416A el menu empieza en 0: esto lo pone en 3
+C 0x416D valen los dos mandos
+L 0x4174 portada_espera  El boton empieza; SELECT tambien, y ademas cambia algo que no se cuenta
+C 0x4174 la fila 7 del teclado
+C 0x4179 el bit 6 es SELECT
+C 0x417B no esta apretada
+C 0x4180 0xE0B3 = 1: el palo se queda en el ultimo usado
+C 0x4183 los mandos
+C 0x418A nada
+C 0x418C a que se suelte
+L 0x418F menu  Pone la pantalla del menu y sus tres opciones
+C 0x4195 las letras otra vez, ahora en el segundo tercio
+C 0x4198 desde el caracter 0x40
+C 0x41A1 toda la pantalla
+C 0x41A4 768 casillas
+C 0x41A7 a espacios
+C 0x41AC el segundo tercio
+C 0x41AF blanco sobre negro
+C 0x41B7 el Pac-Man que marca la opcion
+C 0x41BA caracter 0x3A del segundo tercio
+C 0x41C3 el espacio
+C 0x41C4 su color
+C 0x41C7 transparente
+C 0x41CD el Pac-Man
+C 0x41D3 amarillo
+C 0x41D8 la fila de abajo del todo
+C 0x41DE a espacios
+C 0x41E3 SELECT GAME MODE en la fila 6
+C 0x41ED ONE PLAYER en la fila 10
+C 0x41F3 STROKE PLAY en la 12
+C 0x41F9 MATCH PLAY en la 14
+C 0x41FF PUSH SPACE KEY en la 18
+C 0x4208 empieza en la primera
+L 0x420D menu_marca  El Pac-Man al lado de la opcion elegida
+C 0x4210 el Pac-Man
+C 0x4215 a que se suelte la direccion
+L 0x4218 menu_espera  Arriba y abajo cambian de opcion; el boton la elige
+C 0x421F elegida
+C 0x4224 arriba
+C 0x4228 borra la marca
+C 0x422B la de antes
+C 0x422E abajo
+C 0x4232 borra la marca
+C 0x4235 la siguiente
+B 0x423B ===== PREPARA LA PARTIDA =====
+L 0x423B menu_elegido  Lo elegido pasa a ser el estado de la partida (0x4238) y se cargan las letras y los sprites de la partida
+C 0x423F una antes de la tabla
+L 0x4242 modo_busca  La opcion 1, 2 o 3
+C 0x4245 0x28, 0x40 o 0xC0
+C 0x4249 suena el boton
+C 0x424F las casillas del campo, cada una con su caracter
+C 0x4258 desde ahora cada jugador con su mando
+C 0x4259 los colores de las cifras y las primeras letras
+C 0x425C 48 caracteres
+C 0x425F blanco sobre negro
+C 0x4264 las segundas: rojo
+C 0x426A rojo sobre negro
+C 0x426F las cifras del marco: gris
+C 0x4275 negro sobre gris
+C 0x427A los trozos del marco
+C 0x427D 16 caracteres
+C 0x4280 gris sobre negro
+C 0x4285 los de la derecha del panel
+C 0x428B azul claro sobre negro
+C 0x4290 los signos y dos caracteres con el principio del primer sprite
+C 0x4293 desde el caracter 0x2B
+C 0x4296 40 bytes: cinco caracteres
+C 0x429C los trozos del marco
+C 0x429F desde el caracter 0x90
+C 0x42A8 los de la derecha del panel
+C 0x42AB desde el caracter 0xA0
+C 0x42B4 las cifras que estan en 0x30
+C 0x42B7 pasan por la RAM
+C 0x42BA diez
+C 0x42C3 al caracter 0
+C 0x42CC las letras A-Z que estan en 0x41
+C 0x42D2 26 letras
+C 0x42DB al caracter 0x0A
+C 0x42E4 el caracter 0x24
+C 0x42EA vacio: es el espacio de la partida
+C 0x42EE y el 0x25
+C 0x42F1 lleno
+C 0x42F9 los signos, desde el segundo tercio
+C 0x4308 al caracter 0x26
+C 0x4311 los 48 primeros caracteres
+C 0x4317 384 bytes
+C 0x4320 otra vez desde el 0x30, para verlos en rojo
+C 0x4329 y otra
+C 0x432C desde el 0x60, sobre gris
+C 0x4335 las seis filas del panel
+C 0x433B 192 casillas
+C 0x4341 los siete tamanos de la bola
+C 0x4344 sprites 0x00-0x1B
+C 0x434D las sombras
+C 0x4350 desde el 0x28
+C 0x4359 del 0x38 al 0x43
+C 0x435C vacios: a esa altura no hay sombra
+C 0x4363 la salpicadura y la bandera
+C 0x4366 desde el 0x44
+C 0x436F empieza la partida
+L 0x4372 menu_casilla  Da la vuelta a la opcion (0 es 3 y 4 es 1) y deja en HL la casilla de su marca
+C 0x4377 no es 0
+C 0x4379 la ultima
+L 0x437D menu_arriba  Por el otro lado
+C 0x4381 la primera
+L 0x4383 menu_opcion  La fila 8 mas dos por cada opcion
+C 0x4388 dos filas
+L 0x438B menu_fila  Baja hasta la suya
+L 0x438F menu_borra  Quita la marca y deja en HL la opcion
+C 0x4392 un espacio
+B 0x439B ===== EL CAMPO DESDE ARRIBA =====
+L 0x439B pinta_hoyo  Dibuja un hoyo con sus datos de RAM: contorno, salida, green, bunkers, agua, arboles y lo de fuera
+C 0x439B amarillo claro y verde claro
+C 0x43A0 se ve como se dibuja
+C 0x43A3 la calle
+C 0x43A6 la salida
+C 0x43A9 el green
+C 0x43AC los bunkers
+C 0x43AF los lagos
+C 0x43B2 el pino
+C 0x43B6 verde oscuro
+C 0x43BB su copa
+C 0x43C3 en el mismo sitio
+C 0x43C6 rojo oscuro
+C 0x43CB el tronco
+C 0x43D2 los demas arboles
+C 0x43D5 lo de fuera del campo
+L 0x43D9 pinta_calle  Copia el contorno a 0xE100, lo dibuja curvo y lo rellena
+C 0x43D9 los datos del hoyo, detras de los metros
+C 0x43DD los puntos del contorno
+C 0x43E1 contador de bytes
+L 0x43E5 pinta_calle_copia  Hasta el 0xFF, que tambien cuenta
+C 0x43E5 un byte
+C 0x43EA el final
+C 0x43EF dos bytes por punto
+C 0x43F1 y uno mas
+C 0x43F2 la curva
+C 0x43F5 IY sigue por los datos
+C 0x43F7 desde donde se rellena
+C 0x43FA la calle queda a cero: verde claro
+L 0x43FE pinta_salida  La salida, y la bola en ella
+C 0x4401 la bola empieza ahi
+C 0x4404 verde medio
+C 0x4409 su dibujo
+L 0x4411 lee_punto  Dos bytes de IY, fila y columna, a HL y a 0xE002
+C 0x4411 la columna
+C 0x4414 la fila
+C 0x4417 dos bytes mas adelante
+L 0x441F pinta_green  El green, 32x16, del mismo verde medio que la salida
+C 0x4422 el centro del green, de momento
+C 0x4425 el dibujo en dos mitades
+C 0x4429 la izquierda
+C 0x442C la derecha
+L 0x4430 pinta_16  Un dibujo con el sitio en IY+1 e IY+2
+L 0x443D pinta_bunkers  La lista de bunkers: tipo, fila y columna, hasta 0xFF
+C 0x4440 el final
+C 0x4447 el tipo, 1 a 4
+C 0x4448 0x40 bytes antes del primero
+C 0x444B 64 bytes cada uno
+L 0x444E bunker_busca  El dibujo de su tipo
+C 0x4451 a IX
+C 0x4455 gris
+C 0x445E los tipos impares son anchos
+C 0x4460 la segunda mitad va a la derecha
+C 0x4462 los pares son altos: vuelve 16 columnas
+C 0x4469 y baja 16 filas
+L 0x446E bunker_mitad  La segunda mitad
+C 0x4471 tres bytes por bunker
+C 0x4477 el siguiente
+L 0x447A pinta_lagos  La lista de lagos, igual que la de bunkers
+C 0x447D el final
+C 0x4484 el tipo, 1 a 4
+C 0x4485 0x80 bytes antes del primero
+C 0x4488 128 bytes cada uno
+L 0x448B lago_busca  El dibujo de su tipo
+C 0x4491 azul oscuro
+C 0x4496 arriba a la izquierda
+C 0x4499 vuelve 16 columnas
+C 0x44A0 y baja 16 filas
+C 0x44A5 abajo a la izquierda
+C 0x44A8 sube 16 filas
+C 0x44AF arriba a la derecha
+C 0x44B2 vuelve 16 columnas
+C 0x44B9 y baja 16 filas
+C 0x44BE abajo a la derecha
+C 0x44C1 tres bytes por lago
+C 0x44C7 el siguiente
+L 0x44CA pinta_arboles  Los arboles: fila y columna, hasta 0xFF; al acabar, 0xE053 queda en el 0xFF 0xFE
+C 0x44D1 el final
+C 0x44D5 salta el 0xFF y el 0xFE
+L 0x44DE arbol  Un arbol: la copa y el tronco en el mismo sitio
+C 0x44E2 la copa
+C 0x44E6 verde oscuro
+C 0x44EF donde la copa
+C 0x44F2 rojo oscuro
+C 0x44F7 el tronco, que en la ROM va detras
+C 0x44FA dos bytes por arbol
+B 0x4500 ===== DIBUJAR PUNTO A PUNTO =====
+L 0x4500 pinta_dibujo  16x16 desde IX, por medias columnas, con el color de 0xE02F; un byte vacio no toca nada y donde ya hay algo se elige que color se queda
+C 0x4500 dos columnas de ocho puntos
+L 0x4502 dibujo_columna  16 filas
+C 0x4503 16 bytes
+L 0x4505 dibujo_byte  Un byte del dibujo sobre lo que haya
+C 0x4506 su sitio en la VRAM
+C 0x4509 lo que habia
+C 0x450D el dibujo
+C 0x4511 trae algo
+C 0x4513 vacio: se deja como estaba
+L 0x4516 dibujo_mezcla  El patron nuevo entero, y el color segun lo que habia debajo
+C 0x4519 los colores estan 0x2000 por debajo
+C 0x451F el color de antes
+C 0x4523 el del fondo
+C 0x4527 el de la tinta, a los cuatro bits bajos
+C 0x4530 el patron de antes
+C 0x4531 estaba lleno: fuera de la calle
+C 0x4535 el color nuevo
+C 0x4538 sobre la tinta de antes
+L 0x453B dibujo_calle  Estaba vacio: dentro de la calle
+C 0x453E el color nuevo
+C 0x4541 sobre el fondo de antes
+L 0x4544 dibujo_otra_columna  Un salto de vuelta: el `djnz` de abajo no llega
+L 0x4546 dibujo_borde  Mezclado: manda el punto de la izquierda del dibujo nuevo y del viejo
+C 0x454A el punto de la izquierda del nuevo
+C 0x454F y el del viejo
+C 0x4556 sobre la tinta
+L 0x4559 dibujo_borde_2  Sobre el fondo
+C 0x455C el fondo de antes
+L 0x455F dibujo_borde_3  El nuevo empieza vacio
+C 0x4567 sobre el fondo
+L 0x456A dibujo_borde_4  Sobre la tinta
+C 0x456D la tinta de antes
+L 0x456E dibujo_color  El color nuevo a su sitio
+L 0x4571 dibujo_sigue  Una fila mas abajo
+C 0x457A vuelve arriba
+C 0x457F y ocho columnas a la derecha
+C 0x4584 la otra media columna
+B 0x45E7 ===== DEL MAPA AL GREEN =====
+L 0x45E7 amplia_bola  La bola del mapa al green grande: ocho puntos por cada uno, contando desde el centro
+C 0x45EB la bola esta quitada: ha acabado
+C 0x45EE el centro de la bola
+C 0x45F8 cuantas columnas la separan del centro
+C 0x45FC a la derecha
+C 0x45FE hacia la izquierda, en positivo
+C 0x4600 por ocho
+C 0x4606 y otra vez negativo
+L 0x460A amplia_derecha  Por ocho
+L 0x4610 amplia_columna  Desde el centro de la pantalla, la columna 0x70
+C 0x4613 y un poco al azar
+C 0x4616 de 0 a 7
+C 0x4623 cuantas filas la separan
+C 0x4627 por debajo
+C 0x4629 hacia arriba
+C 0x462B por ocho
+C 0x4631 y otra vez negativo
+L 0x4635 amplia_abajo  Por ocho
+L 0x463B amplia_fila  Desde la fila 0x6F
+B 0x4641 ===== PUNTOS, DIVISION Y LINEAS =====
+L 0x4641 sitio_vram  De fila y columna (0xE002) a la direccion de los patrones (0xE004) y el bit (0xE006)
+C 0x4641 E la fila, D la columna
+C 0x4646 la columna sin el bit: el byte de su caracter
+C 0x4648 los patrones
+C 0x464D mas la linea dentro del caracter
+C 0x4651 la fila entre ocho
+L 0x4653 sitio_fila  Tres veces
+C 0x4657 256 bytes por fila de caracteres
+C 0x465F el bit dentro del byte
+L 0x4665 enciende_punto  Pone a 1 un punto; no la llama nadie: el juego dibuja apagando
+C 0x4665 el bit
+C 0x466C el uno entra por el acarreo
+L 0x466D enciende_gira  Hasta su sitio
+C 0x4674 lo que habia
+C 0x4677 y el punto
+L 0x467C apaga_punto  Pone a 0 el punto de 0xE002: asi se dibujan todas las lineas
+C 0x4681 todo unos
+C 0x4683 y un cero por el acarreo
+L 0x4684 apaga_gira  El cero hasta su sitio
+C 0x468B lo que habia
+C 0x468E menos el punto
+L 0x4693 divide  HL entre A: el cociente en HL y el resto en A
+C 0x4694 el divisor
+C 0x4696 16 bits
+L 0x4698 divide_bit  Un bit
+C 0x4699 al resto
+C 0x469A se sale de ocho bits
+C 0x469C no cabe
+C 0x469F cabe: se resta
+L 0x46A0 divide_uno  Un 1 en el cociente
+L 0x46A1 divide_sigue  El bit siguiente
+L 0x46A5 linea  Una linea del punto 0xE010 al 0xE012, apagando puntos
+C 0x46A9 un extremo
+C 0x46AC el otro
+C 0x46B0 se guardan: al final vuelven a su sitio
+C 0x46B2 columnas de diferencia
+C 0x46B4 ya van de izquierda a derecha
+C 0x46B6 si no, se cambian los extremos
+C 0x46BB dos veces negado: queda como estaba
+L 0x46BD linea_columnas  En positivo
+C 0x46C2 filas de diferencia
+C 0x46C4 hacia arriba o hacia abajo
+C 0x46C9 hacia arriba
+L 0x46CD linea_baja  Hacia abajo
+C 0x46D2 el sentido
+L 0x46D4 linea_sentido  Cual de las dos distancias es la larga
+C 0x46E0 iguales: en diagonal
+L 0x46E5 linea_larga  Se avanza por el eje largo
+C 0x46E7 por filas
+C 0x46EC empieza en la columna del extremo
+C 0x46F2 las columnas, a repartir
+C 0x46F6 entre las filas
+C 0x46F9 los pasos
+C 0x46FA columnas * 256 / filas
+C 0x4701 si no hay columnas
+C 0x4707 no se mueve
+L 0x470D linea_por_columnas  Por columnas
+C 0x4711 empieza en la fila del extremo
+C 0x4717 las filas, a repartir
+C 0x471B entre las columnas
+C 0x471F filas * 256 / columnas
+C 0x4729 si no hay filas
+C 0x472C no se mueve
+L 0x4730 linea_pinta  Los puntos
+C 0x4733 es un solo punto
+C 0x4735 medio punto, para redondear
+C 0x4740 uno mas que pasos
+L 0x4741 linea_punto  Un punto y al siguiente
+C 0x474C el eje largo son las columnas
+C 0x4754 una fila mas o menos
+C 0x475F y la fraccion de columna
+C 0x4763 la parte entera
+L 0x4769 linea_punto_columna  Una columna mas
+C 0x4777 baja
+C 0x477B suma
+L 0x477E linea_sube  Resta
+L 0x4781 linea_fila  La parte entera es la fila
+L 0x4788 linea_sigue  Otro punto
+L 0x478B linea_fin  Los extremos, como estaban
+L 0x4795 pinta_hexadecimal  El byte A en dos cifras a partir de la casilla HL; no la llama nadie
+C 0x4796 la cifra alta
+C 0x479F y la baja
+C 0x47A2 la casilla siguiente
+L 0x47A7 azar_16  Un numero al azar de 16 bits en HL: dos de 0x47B1
+C 0x47AA el alto
+L 0x47B1 azar  Un numero al azar en A; con cada lectura de los mandos se gasta otro
+C 0x47B4 la primera: por 5 y mas 1
+C 0x47BA la segunda: por 2
+C 0x47BC el bit 5 y el que sale por arriba
+C 0x47BE los dos
+C 0x47C0 ninguno
+C 0x47C2 uno solo: entra un 0
+L 0x47C4 azar_acarreo  Salio un 1
+L 0x47C6 azar_uno  Iguales: entra un 1
+L 0x47C7 azar_guarda  Se guardan las dos
+C 0x47CB y el numero es la suma
+B 0x47CD ===== EL TITULO =====
+L 0x47CD pinta_titulo  La pantalla del titulo: textos, colores y las letras MINI GOLF dibujadas con lineas
+C 0x47CD arriba, en blanco
+C 0x47D0 blanco sobre negro
+C 0x47D5 y lo de abajo igual, con todos los puntos encendidos: queda en blanco
+C 0x47D8 el tercio de abajo
+C 0x47DE a espacios
+C 0x47E3 los patrones del primer tercio
+C 0x47E6 al tercero
+C 0x47E9 2.048 bytes
+L 0x47EC titulo_copia  Uno a uno, de VRAM a VRAM
+C 0x47F7 queda alguno
+C 0x47FB el logotipo de namcot, en la fila 2
+C 0x4805 PRESENTS, en la fila 4
+C 0x480B (C) 1985 NAMCO LTD., en la 17
+C 0x4811 ALL RIGHTS RESERVED, en la 19
+C 0x4817 PUSH SPACE KEY, en la 22
+C 0x481D los colores, por franjas
+L 0x4820 titulo_colores  Pagina, cuantas y color
+C 0x4822 el final
+C 0x4824 desde el principio de la pagina
+C 0x4829 B paginas de 256 bytes
+L 0x4834 titulo_logotipo  El logotipo de namcot en rojo en el primer tercio y en el tercero
+C 0x4837 ocho caracteres
+C 0x483A rojo sobre negro
+C 0x484A se enciende: las letras se ven dibujarse
+C 0x484D los trazos
+L 0x4851 titulo_trazo  Empieza un trazo
+C 0x4854 el primer punto
+L 0x4857 titulo_punto  Al punto siguiente
+C 0x4862 un 0 levanta el lapiz
+C 0x4865 salta el 0
+L 0x4869 titulo_linea  Una linea, si no es el final
+C 0x486A el 0xFF
+C 0x486F el punto de llegada es el de salida del siguiente
+L 0x4871 titulo_rellenos  Las cuatro letras cerradas se rellenan
+L 0x4873 titulo_relleno  Desde un punto de dentro
+C 0x4877 el 0 es el final
+C 0x4880 rellena
+L 0x48E5 pinta_push  PUSH SPACE KEY en la casilla HL
+B 0x49D1 ===== CONTORNOS CURVOS =====
+L 0x49D1 curva  Une los puntos de 0xE100 con curvas: cada trozo va del punto medio de un lado al del siguiente, doblando hacia el vertice
+C 0x49D1 la lista de puntos
+C 0x49D8 el contorno cerrado: dos trozos menos que puntos
+L 0x49DB curva_trozo  Un trozo: tres puntos seguidos
+C 0x49DC el segundo punto
+C 0x49E5 el primero
+C 0x49EE el tercero
+C 0x49F8 el ultimo trozo
+C 0x49FC su tercer punto es el segundo de la lista
+L 0x4A09 curva_medios  Los puntos medios de los dos lados
+C 0x4A0C sin la otra coordenada
+C 0x4A15 columna 2 menos columna 1
+C 0x4A17 la mitad
+C 0x4A1E mas la columna 1
+C 0x4A2E fila 2 menos fila 1
+C 0x4A30 la mitad
+C 0x4A37 mas la fila 1
+C 0x4A47 columna 3 menos columna 2
+C 0x4A49 la mitad
+C 0x4A50 mas la columna 2
+C 0x4A60 fila 3 menos fila 2
+C 0x4A62 la mitad
+C 0x4A69 mas la fila 2
+C 0x4A6D la segunda diferencia: medio 1 + medio 2 - 2 * vertice
+C 0x4A7E los dos medios
+C 0x4A7F menos el vertice
+C 0x4A82 dos veces
+C 0x4A98 lo mismo con las filas
+C 0x4AAE la primera: vertice menos medio 1
+C 0x4AB0 por 256 y entre 8
+C 0x4AC3 y en filas
+C 0x4AC5 por 256 y entre 8
+C 0x4ACB empieza en el primer medio
+C 0x4AD7 sin fraccion
+C 0x4ADE 16 lineas rectas por trozo
+L 0x4AE0 curva_paso  Una linea corta hasta el punto siguiente
+C 0x4AE1 de donde estaba
+C 0x4AED 1, 3, 5... 31 veces la segunda diferencia: asi crece con el cuadrado
+C 0x4AF0 el doble
+C 0x4AF2 menos uno
+L 0x4AFC curva_columna  Lo que toca en este paso
+C 0x4B03 mas la primera
+C 0x4B07 las mismas veces
+L 0x4B0F curva_fila  En filas
+C 0x4B16 mas la primera
+C 0x4B1A adonde llega
+C 0x4B26 la linea
+C 0x4B2A las 16
+C 0x4B2D el punto siguiente es el primero del otro trozo
+C 0x4B32 otro trozo
+L 0x4B36 por_32  HL por 32: por 256 y entre 8, con signo
+C 0x4B36 tres veces entre dos
+L 0x4B39 por_32_bit  Los bits que salen van a A
+C 0x4B40 y por 256
+B 0x4B43 ===== LO DE FUERA DEL CAMPO =====
+L 0x4B43 pinta_fuera  Dibuja una segunda curva a unos puntos de la calle; lo que queda fuera de ella es fuera de limites, y se pinta a cuadritos
+C 0x4B43 el color segun el hoyo
+C 0x4B46 desde la fila 48, columna 0
+C 0x4B52 si el campo empieza en la esquina, no se hace nada
+C 0x4B56 144 filas
+L 0x4B58 fuera_fila  Una fila entera: todo el rough, el de dentro y el de fuera
+L 0x4B59 fuera_casilla  De ocho en ocho puntos
+C 0x4B5F los ocho encendidos: rough
+C 0x4B63 su color
+C 0x4B6C y nada dibujado encima
+C 0x4B73 el amarillo sigue igual, pero el fondo ya no es verde sino el de fuera
+L 0x4B76 fuera_sigue  Ocho columnas mas
+C 0x4B7D hasta dar la vuelta
+C 0x4B81 la fila siguiente
+C 0x4B85 la lista de puntos del contorno, dos bytes cada uno
+C 0x4B88 desde la columna 0
+L 0x4B8C contorno_izquierda  La primera columna donde hay algo dibujado
+C 0x4B90 aqui
+C 0x4B96 ocho mas
+L 0x4B9B contorno_esquina  Dos puntos a la izquierda de lo primero que hay
+C 0x4B9F ocho filas mas abajo
+C 0x4BA4 siete columnas antes
+C 0x4BA9 y doce filas mas arriba
+C 0x4BAE ocho columnas despues
+L 0x4BB8 contorno_arriba  Por arriba, de izquierda a derecha, un punto por columna
+C 0x4BBC columna vacia
+C 0x4BC2 doce filas por encima
+C 0x4BC6 se apunta el ultimo
+L 0x4BD1 contorno_arriba_sigue  Ocho columnas mas
+C 0x4BD8 hasta la derecha
+C 0x4BDA la esquina de la derecha
+C 0x4BDE cuatro filas mas abajo
+C 0x4BE3 y catorce columnas mas
+C 0x4BE7 y ahora de derecha a izquierda, por abajo
+L 0x4BEC contorno_derecha  La primera columna con algo, desde la columna 240
+C 0x4BF0 aqui
+C 0x4BF6 ocho menos
+C 0x4BF9 si no hay nada
+C 0x4BFB no se dibuja
+L 0x4BFE contorno_esquina_2  Dos puntos a la derecha
+C 0x4C05 21 columnas mas
+C 0x4C0A doce filas por debajo
+C 0x4C0F ocho columnas mas
+C 0x4C14 ocho menos
+L 0x4C19 contorno_abajo  Por abajo, de derecha a izquierda
+C 0x4C1D columna vacia
+C 0x4C23 doce filas por debajo
+C 0x4C2B ocho columnas mas
+L 0x4C32 contorno_abajo_sigue  Ocho columnas menos
+C 0x4C39 hasta la izquierda
+C 0x4C3B el ultimo punto
+C 0x4C3F siete filas mas arriba
+C 0x4C44 siete columnas menos
+C 0x4C49 y se cierra: el primero otra vez
+C 0x4C55 y el segundo de la lista
+C 0x4C5B el 0 es el final
+C 0x4C60 cuantos bytes
+L 0x4C62 contorno_cuenta  Hasta el 0
+C 0x4C69 dos por punto
+C 0x4C76 donde los quiere la curva
+C 0x4C7B la curva de fuera
+C 0x4C7E las matas del borde
+C 0x4C81 y los cuadritos
+L 0x4C85 busca_arriba  La primera fila con algo dibujado en dos caracteres seguidos, desde la fila 48; A = 0 si la hay
+L 0x4C8A busca_arriba_fila  Una fila
+C 0x4C90 nada en este
+L 0x4C94 busca_arriba_si  Hay algo
+L 0x4C96 busca_arriba_otro  El caracter de al lado
+C 0x4CAB nada tampoco
+C 0x4CB4 hasta la fila 192
+L 0x4CB9 busca_abajo  Lo mismo desde la fila 191 hacia arriba
+L 0x4CBE busca_abajo_fila  Una fila
+C 0x4CC4 nada en este
+L 0x4CC8 busca_abajo_si  Hay algo
+L 0x4CCA busca_abajo_otro  El caracter de al lado
+C 0x4CDF nada tampoco
+C 0x4CE8 hasta la fila 47
+L 0x4CED cuadritos  Lo de fuera, a cuadritos: un punto si y otro no
+C 0x4CED los colores del campo
+C 0x4CF0 4.608 bytes
+L 0x4CF3 cuadritos_byte  Los bytes con el color de fuera
+C 0x4CF6 el fondo: verde claro es el campo
+C 0x4CFC el fondo de fuera: negro o azul claro
+C 0x4D00 es del campo
+C 0x4D02 los patrones, 0x2000 por encima
+C 0x4D0A las filas impares, al contrario
+C 0x4D0E 1, 0, 1, 0...
+L 0x4D12 cuadritos_impar  0, 1, 0, 1...
+L 0x4D14 cuadritos_pone  Encima de lo que haya
+L 0x4D18 cuadritos_sigue  El siguiente
+C 0x4D1A queda alguno
+L 0x4D1F suelta  Espera a que se suelte el boton; con una direccion apretada, espera lo de la repeticion: 80 vueltas la primera vez y 32 las demas
+C 0x4D25 sigue apretado
+C 0x4D2A ninguna direccion
+C 0x4D37 aun no toca
+C 0x4D39 la proxima, antes
+L 0x4D3F suelta_libre  Suelto: la proxima vez espera mas
+L 0x4D4A borde  Vacia lo de fuera: columna a columna, byte a byte, hasta dar con la curva por arriba y por abajo; lo que queda hasta ella, con el relleno
+C 0x4D4A ninguna semilla
+C 0x4D4E desde la fila 48
+C 0x4D54 la lista de semillas
+L 0x4D57 borde_arriba  Columna a columna
+C 0x4D5D no esta lleno
+L 0x4D65 borde_arriba_baja  Vacia esta columna hasta dar con la curva
+C 0x4D6A hasta la fila 192
+C 0x4D74 aqui esta
+C 0x4D78 fila vacia
+L 0x4D7E borde_arriba_tapa  La ultima fila que vacio se vuelve a llenar, para rellenar desde ella
+C 0x4D87 es la semilla: su fila y columna
+C 0x4D8A a la lista
+L 0x4D97 borde_arriba_sigue  Ocho columnas mas
+C 0x4DA3 hasta la derecha
+L 0x4DA5 borde_abajo  Lo mismo desde la fila 191 hacia arriba
+C 0x4DB0 no esta lleno
+L 0x4DB8 borde_abajo_sube  Vacia esta columna hasta la curva
+C 0x4DBD hasta la fila 48
+C 0x4DC7 aqui esta
+C 0x4DCB fila vacia
+L 0x4DD1 borde_abajo_tapa  La ultima fila que vacio se vuelve a llenar
+C 0x4DDA la semilla
+C 0x4DDD a la lista
+L 0x4DEA borde_abajo_sigue  Ocho columnas mas
+C 0x4DF1 hasta la derecha
+C 0x4DF3 cuantas semillas
+C 0x4DF6 ninguna
+L 0x4DFD borde_rellena  Rellena desde cada una
+C 0x4DFE su fila y columna
+C 0x4E07 el relleno para en lo que ya este vacio
+L 0x4E0F color_fuera  El color de fuera: 0xB1 (negro) en los hoyos 1 a 9 y 0xB5 (azul claro) en los demas
+C 0x4E12 del 10 en adelante
+C 0x4E16 amarillo claro y azul claro
+L 0x4E1A color_fuera_ida  Amarillo claro y negro
+L 0x4E1C color_fuera_pone  Se guarda
+L 0x4E20 sitio_vram_de  0x4641 sin perder DE
+B 0x5686 ===== LOS MANDOS =====
+L 0x5686 lee_mando  Elige el mando con E en el registro 15 del PSG y lee el 14; HL = 0xE009
+C 0x5689 el registro 14: el mando
+L 0x5692 lee_mandos  Los dos mandos y el teclado a 0xE007 (direccion) y 0xE008 (botones); de paso gasta un numero al azar y hace parpadear el rotulo del que tira
+C 0x5692 el registro 15
+C 0x5694 el mando 1
+C 0x5699 quien tira
+C 0x569C el 1
+C 0x569E el mando 2
+L 0x56A0 mandos_lee  El suyo
+C 0x56A8 en la partida, solo el suyo
+C 0x56AB en los menus, tambien el otro
+C 0x56AF el que falta
+L 0x56B3 mandos_los_dos  Los dos a la vez: a nivel bajo, basta con el `and`
+L 0x56B9 mandos_teclado  Las filas 5 y 8 del teclado
+C 0x56BA la fila 5
+C 0x56C2 la fila 8
+C 0x56CA el bit 7: derecha
+C 0x56CB al byte C
+C 0x56CD abajo
+C 0x56CE arriba
+C 0x56CF izquierda
+C 0x56D0 al byte C
+C 0x56D2 abajo y arriba, a los bits 1 y 0
+C 0x56D5 izquierda y derecha, a los bits 2 y 3
+C 0x56D9 en el mismo orden que el mando
+C 0x56DA el mando o las teclas
+C 0x56DB los cuatro bits
+C 0x56DD la tabla de los rumbos
+L 0x56E5 mandos_rumbo  El rumbo, 0 a 8
+C 0x56E9 la Z
+C 0x56EC al bit 0
+C 0x56F0 junto con el espacio
+C 0x56F1 el boton 1
+C 0x56F4 la X
+C 0x56F7 en el bit 5, como el boton 2 del mando
+C 0x56FC los dos botones del mando
+C 0x56FD a los bits 0 y 1
+C 0x5702 a 1, apretado
+C 0x570A el azar avanza con cada lectura
+L 0x570D parpadeo  El rotulo 1P o 2P del que tira
+C 0x5710 el bit 0
+C 0x5712 no parpadea
+C 0x571F aun no toca
+C 0x5721 otra vuelta
+C 0x5729 el bit 1
+C 0x572B estaba puesto
+C 0x572F se borra
+L 0x5734 parpadeo_pone  Se pinta otra vez
+L 0x5739 parpadeo_fin  Sale con Z si no hay boton
+B 0x577C ===== EL GOLPE =====
+L 0x577C desvia  La direccion de la bola, un poco al azar: entre -B/2 y +B/2
+C 0x577D un numero al azar
+C 0x5782 entre B: interesa el resto
+C 0x5786 la mitad de B
+C 0x578E no se pasa por abajo
+L 0x5791 desvia_da_la_vuelta  Mas 76
+L 0x5795 desvia_arriba  El 0 no existe
+C 0x5797 se pasa de 76
+C 0x579B menos 76
+L 0x579D desvia_guarda  La direccion y su angulo
+L 0x57A4 golpe  Un golpe en el campo: fuerza, terreno, vuelo, viento, arboles, agua, bunkers y fuera de limites
+C 0x57AD la barra va de la fila 64 a la 184
+C 0x57B0 0 abajo, 120 arriba
+C 0x57B9 el rough
+C 0x57BB no esta en el rough
+C 0x57BD en el rough el efecto lo pone el azar
+C 0x57C2 del W5 en adelante
+C 0x57C4 los demas
+C 0x57C6 con las maderas, cinco posibilidades
+C 0x57C9 un numero al azar
+C 0x57CD de 0 a 4
+C 0x57D0 de -2 a 2
+L 0x57D4 golpe_rough  Con los demas, tres: de -1 a 1
+C 0x57D9 de 0 a 2
+L 0x57DD golpe_efecto  Sobre el recto, que es el 3
+L 0x57E5 golpe_alcance  Lo que manda el palo, por la fuerza
+C 0x57E9 la tabla empieza en 0x5C25
+L 0x57EC alcance_busca  La de este palo
+C 0x57EF a E
+C 0x57F5 por la fuerza
+C 0x57F8 entre 120
+C 0x57FD a H
+C 0x57FE de puntos a pasos, segun el angulo
+C 0x5804 un bunker
+C 0x5809 en el bunker la direccion baila: -2 a 2
+C 0x5811 el SW
+C 0x5813 no pierde nada
+C 0x5815 ni el PW
+C 0x5819 los demas: el doble del numero del palo
+C 0x581B para luego
+C 0x581F tres cuartas partes de los pasos
+C 0x5820 un octavo
+C 0x5826 dos veces
+C 0x582E guarda la bola
+C 0x5832 hacia donde va
+C 0x5835 cuantos pasos hay hasta el borde
+L 0x5837 golpe_bunker  Hasta salir del gris
+C 0x583A sigue en el bunker
+C 0x5840 siete pasos
+C 0x5843 hay sitio
+C 0x5845 pegado al borde: la direccion baila mas, -4 a 4
+C 0x584B y el doble de posibilidades de fallar
+L 0x584F golpe_bunker_lejos  Baila otra vez, -2 a 2
+L 0x5855 golpe_fallo  Un numero de 0 a 255 contra el doble del palo, o el cuadruple
+C 0x585A mas grande: sale bien
+C 0x585D fallo: la mitad de los pasos
+L 0x5862 golpe_azar  Entre el 91 y el 100 por cien, al azar
+C 0x5867 de 0 a 9
+C 0x586A 91 mas
+C 0x5871 por los pasos
+C 0x5874 entre cien
+C 0x587D hacia donde va
+C 0x5880 los pasos, uno a uno
+C 0x5883 las alturas
+C 0x5886 la altura del palo
+C 0x588C 0xE800 y los pasos: el final de las alturas
+C 0x588F cuenta los del final a ras de suelo
+L 0x5891 golpe_rueda  Hacia atras
+C 0x5894 en el suelo
+C 0x5897 o parado
+C 0x589B eso es lo que rueda
+C 0x58A2 las maderas ruedan todo
+C 0x58A6 el putter tambien
+C 0x58AA y el PW
+C 0x58AF los demas ruedan menos cuanto mas alto es el palo
+C 0x58B7 por 11 menos el palo
+C 0x58BA entre 12
+C 0x58C0 nada que quitar
+C 0x58D0 con el efecto hacia atras
+C 0x58D4 no hay que desviarla
+C 0x58D9 esos pasos los hace al reves
+L 0x58DD golpe_frena  Y sin el, se queda quieta
+L 0x58DF golpe_frena_paso  Los ultimos pasos
+C 0x58E1 todos
+L 0x58E3 golpe_recto  El efecto hacia atras no desvia
+L 0x58EF golpe_sale  Empieza a moverse
+C 0x58F3 los pasos en columnas
+C 0x58F7 y en filas
+C 0x58FB la altura del primero
+C 0x5902 por lo menos un paso
+L 0x5905 golpe_pasos  Los pasos, a B
+L 0x5906 paso  Un paso de la bola: mover, pintar, arboles, suelo y bordes
+C 0x5907 la altura
+C 0x5908 quieta
+C 0x590C hacia atras
+C 0x5914 lo que tocaba en columnas
+C 0x5917 al reves
+C 0x5921 y en filas
+C 0x592A por el suelo
+C 0x592D y mas despacio
+L 0x5935 paso_adelante  En columnas
+C 0x5941 y en filas
+L 0x5947 paso_pinta  La bola y su sombra, y los arboles
+L 0x594D paso_espera  Cinco esperas: 26 pasos por segundo
+C 0x5957 el PW
+C 0x595E con tres pasos o mas
+C 0x5963 los tres primeros no tocan el suelo
+L 0x5967 paso_altura  En el aire o en el suelo
+C 0x5969 en el suelo
+L 0x596B paso_aire  Si pasa justo por el agujero a menos de ocho de altura, da en la bandera
+C 0x5974 la misma columna
+C 0x597B la misma fila
+C 0x597F la altura
+C 0x5988 sale hacia cualquier lado
+L 0x5990 paso_viento  A la mitad del vuelo, el viento y el efecto
+C 0x5996 una sola vez
+C 0x599A el paso siguiente
+C 0x59A3 el borde izquierdo de la pantalla
+C 0x59A6 el derecho
+C 0x59AD el de arriba
+C 0x59B1 el de abajo
+L 0x59B3 paso_borde  Fuera
+C 0x59B7 otro paso
+L 0x59BB paso_suelo  La bola toca el suelo: que hay debajo
+C 0x59BC los ocho puntos de alrededor
+C 0x59C3 a cuadritos: fuera de limites
+L 0x59C7 paso_fuera  Fuera de limites
+L 0x59CB paso_suelo_2  La otra mitad de los cuadritos
+C 0x59D2 un bunker
+C 0x59D8 suena
+C 0x59DD y ahi se queda
+L 0x59DE paso_arboles  Los arboles: el tronco para siempre; la copa, segun la altura
+C 0x59E7 donde se ve la bola: su fila menos la altura
+C 0x59F1 un tronco
+C 0x59F5 una copa
+C 0x59FA por encima de 16 pasa
+C 0x59FE por debajo de 5 pasa por debajo, y no se ve
+L 0x5A02 paso_da  Y el suelo, tambien de arbol: ha dado
+C 0x5A0D tronco
+C 0x5A11 copa
+L 0x5A15 paso_rebota  Sale hacia cualquier lado
+L 0x5A18 paso_arboles_fin  La bola, como estaba
+L 0x5A1E paso_tapa  La bola, sin color: la tapa la copa
+C 0x5A1F el color del sprite 0
+C 0x5A25 y el de la sombra
+B 0x5A2D ===== AGUA, FUERA DE LIMITES Y BUNKER =====
+L 0x5A2D bota_en_el_agua  Con el W1, la bola puede botar en el agua y seguir
+C 0x5A31 ya ha botado una vez
+C 0x5A36 la fuerza, 116 o mas de 120
+C 0x5A3B un numero de 0 a 255
+C 0x5A3F menos de 60: una de cada cuatro veces
+C 0x5A43 la bola otra vez pequena
+C 0x5A4C un momento
+C 0x5A51 suena como en la arena
+C 0x5A57 y sigue el vuelo
+L 0x5A5A mira_agua  El agua
+C 0x5A5F sin sombra
+C 0x5A64 salpica
+C 0x5A6F el W1
+L 0x5A74 al_agua  Se hunde: sonido, mensaje, un golpe mas y a sacarla
+C 0x5A76 suena
+C 0x5A79 un momento
+C 0x5A7E la segunda salpicadura
+C 0x5A83 y nada
+C 0x5A88 INTO WATERHAZARD
+C 0x5A8E PENALTY
+C 0x5A98 se busca por donde sacarla
+C 0x5A9E un golpe mas
+C 0x5AA6 fuera del bucle de los pasos
+L 0x5AAB salpica  Un dibujo de la salpicadura
+C 0x5AB1 un momento
+L 0x5AB5 mensaje  Un mensaje, y casi dos segundos
+L 0x5ABA mensaje_espera  Espera
+L 0x5ABE saca_del_agua  Prueba 38 direcciones y se lleva la bola por la que antes sale del agua
+C 0x5ABE hacia donde esta el hoyo
+C 0x5AC4 y desde ahi, un cuarto de vuelta
+C 0x5AC6 se pasa de 76
+C 0x5ACA menos 76
+L 0x5ACC saca_empieza  La menor cuenta, 255
+C 0x5AD1 media vuelta
+L 0x5AD3 saca_direccion  Una direccion
+C 0x5AD8 los pasos, a cero
+C 0x5ADC sin pintar
+C 0x5ADF hasta salir
+C 0x5AEA no es mejor
+C 0x5AEE esta es la mejor
+L 0x5AF4 saca_siguiente  La direccion de al lado
+C 0x5AF8 se pasa de 76
+C 0x5AFC menos 76
+L 0x5AFE saca_sigue  Todas
+C 0x5B03 la mejor
+C 0x5B09 y ahora pintando
+C 0x5B0F quita el mensaje
+L 0x5B13 saca_mueve  Mueve la bola en esa direccion hasta que no haya agua ni arbol
+C 0x5B19 los pasos
+L 0x5B24 saca_paso  Un paso
+C 0x5B36 el siguiente
+C 0x5B3E no se pinta
+C 0x5B43 un momento
+L 0x5B48 saca_mira  Donde ha caido
+C 0x5B52 agua
+C 0x5B56 un tronco
+C 0x5B5A una copa
+L 0x5B5F fuera_de_limites  OB. PENALTY +1: un golpe mas y la bola vuelve a donde estaba
+C 0x5B65 casi dos segundos
+C 0x5B6E un golpe mas
+C 0x5B73 donde estaba
+C 0x5B7F quita el mensaje
+L 0x5B83 bunker_lejos_del_borde  La bola ha caido en un bunker: si esta a menos de tres pasos del borde, la separa
+C 0x5B83 las 76 direcciones
+C 0x5B8A la menor, 255
+C 0x5B8F los pasos de cada una
+L 0x5B93 bunker_direccion  Una direccion
+C 0x5B9E los pasos
+L 0x5BA4 bunker_paso  Hasta salir
+C 0x5BA7 sigue dentro
+C 0x5BB3 no es la menor
+L 0x5BBC bunker_siguiente  Todas
+C 0x5BC7 sigue en el bunker
+C 0x5BCF tres pasos o mas: esta bien
+C 0x5BD2 busca la salida mas larga
+L 0x5BD5 bunker_maximo  Desde la ultima hacia atras
+C 0x5BD9 no es mayor
+C 0x5BDC esta
+L 0x5BDD bunker_maximo_sigue  La anterior
+C 0x5BE5 hacia alla
+C 0x5BEC sin sombra
+C 0x5BEF tres pasos
+L 0x5BF1 bunker_separa  Un paso
+C 0x5BF8 despacio
+L 0x5C01 avanza  Un paso en la direccion de la bola y que hay ahi; C cuenta los pasos y sale con Z si es bunker
+L 0x5C52 altura_palo  Las alturas, por la del palo y entre 56
+C 0x5C55 la tabla empieza en 0x5C45
+L 0x5C59 altura_busca  La de este palo
+C 0x5C5E 256 pasos
+L 0x5C64 altura_paso  Una altura
+C 0x5C68 quieta o hacia atras: no se toca
+C 0x5C6E por la del palo
+C 0x5C71 entre 56
+L 0x5C7B altura_sigue  Otra
+L 0x5C80 sentido  Del cuadrante, -1 o 1 en columnas y en filas; en horizontal o en vertical, 0
+C 0x5C83 dos bytes por cuadrante
+L 0x5C87 sentido_busca  El suyo
+C 0x5C97 horizontal
+C 0x5C9B sin filas
+L 0x5C9F sentido_vertical  Vertical
+C 0x5CA3 sin columnas
+L 0x5CB0 hace_pasos  Los 150 pasos del golpe: uno por punto en el eje largo, y en el otro cuando toca
+C 0x5CB4 las muestras, una tras otra
+L 0x5CB7 muestra_busca  Hasta el 0xFF que la separa
+C 0x5CBD la de este angulo
+C 0x5CC2 150 pasos
+C 0x5CC5 los de columnas
+C 0x5CC9 los de filas
+C 0x5CCD cada cuantos
+C 0x5CCF uno menos
+C 0x5CD3 el 0 se queda en 0: siempre
+L 0x5CD4 pasos_uno  Un paso
+C 0x5CD7 mas alla de la diagonal, el eje largo son las filas
+C 0x5CDE la columna, siempre
+C 0x5CE1 la cuenta
+C 0x5CE3 aun no toca
+C 0x5CE8 ahora si, la fila
+C 0x5CED el final de la muestra
+C 0x5CF1 otra vez desde el principio
+L 0x5CF4 pasos_cuenta  La cuenta siguiente
+C 0x5CF6 uno menos: este paso ya cuenta
+L 0x5CFD pasos_no  Sin mover la fila
+L 0x5D02 pasos_sigue  Otro paso
+L 0x5D0A pasos_vertical  La fila, siempre
+C 0x5D12 aun no toca
+C 0x5D17 ahora si, la columna
+C 0x5D1C el final de la muestra
+L 0x5D23 pasos_vertical_cuenta  La cuenta siguiente
+C 0x5D25 uno menos: este paso ya cuenta
+L 0x5D2C pasos_vertical_no  Sin mover la columna
+L 0x5D33 multiplica  H por E, en HL
+C 0x5D35 D = 0
+C 0x5D36 ocho bits
+L 0x5D38 multiplica_bit  Un bit
+L 0x5D3C multiplica_sigue  Los ocho
+L 0x5D3F raiz  La raiz cuadrada de HL, en A
+C 0x5D44 el 0x40 entra por debajo: es el 01 de la raiz a mano
+C 0x5D48 ocho bits de raiz
+L 0x5D4A raiz_bit  Prueba a restar
+C 0x5D4D cabe
+C 0x5D4F no cabe: se deja como estaba
+L 0x5D50 raiz_uno  El bit de la raiz
+C 0x5D53 los dos bits siguientes de HL
+C 0x5D59 los ocho
+L 0x5D60 alturas  Las alturas del vuelo: sube recto un tercio y cae en arco otro tercio; luego dos botes, de un cuarto y un octavo, y rodar
+C 0x5D65 un tercio
+C 0x5D6B el vuelo; luego los botes
+C 0x5D71 en el suelo
+L 0x5D73 alturas_arco  Un arco de 2 * B pasos
+C 0x5D74 menos de tres: ya rueda
+L 0x5D79 alturas_sube  Subiendo, una altura mas en cada paso
+C 0x5D8B la mitad del golpe: ahi actua el viento
+L 0x5D90 alturas_baja  Bajando, un cuarto de circunferencia
+C 0x5D98 raiz de radio al cuadrado menos paso al cuadrado
+C 0x5D9F el bote, la mitad
+C 0x5DA3 el segundo es la mitad del primero
+C 0x5DA5 el primero, la mitad de la mitad
+L 0x5DA8 alturas_otro  Otro arco
+L 0x5DAB alturas_rueda  Lo que falta, por el suelo
+L 0x5DB0 alturas_rueda_paso  A ras de suelo
+L 0x5DB5 alturas_final  Y quieta hasta 0xE8FF
+C 0x5DB5 quieta
+C 0x5DB9 el final de las 256
+L 0x5DBF arco  Raiz de (radio al cuadrado - paso al cuadrado)
+C 0x5DC6 el paso al cuadrado
+C 0x5DCF el radio al cuadrado
+C 0x5DD4 la resta
+B 0x5E49 ===== DONDE ESTA LA BOLA =====
+L 0x5E49 mira_suelo  Lo que hay debajo de la bola, por el color del punto: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5E53 el centro de la bola: nueve filas mas abajo
+C 0x5E5B y siete columnas a la derecha
+C 0x5E63 el patron
+C 0x5E67 los colores, 0x2000 por debajo
+C 0x5E6D los dos colores
+C 0x5E74 el bit 7: ya esta
+L 0x5E78 suelo_bit  El punto, al acarreo
+L 0x5E7C suelo_color  Encendido o apagado
+C 0x5E7F encendido: la tinta
+C 0x5E81 el fondo
+L 0x5E85 suelo_tinta  La tinta, a los cuatro bits bajos
+L 0x5E8F suelo_busca  Los ocho colores que conoce
+L 0x5E95 suelo_prueba  Uno
+C 0x5E97 este es
+L 0x5E9C suelo_es  8 menos su sitio en la tabla; 0 si no es ninguno
+L 0x5EA4 rebota  La bola sale hacia cualquier lado; solo suena la primera vez
+C 0x5EAC ya ha rebotado
+C 0x5EB2 a salir
+L 0x5EB4 rebota_callada  Sin sonido
+L 0x5EB9 rebota_suena  Con sonido
+C 0x5EBB el tercer sonido
+L 0x5EBE rebota_azar  Columnas y filas, cada una -1, 0 o 1
+C 0x5EC3 de 0 a 2
+C 0x5EC6 de -1 a 1
+C 0x5ECF de 0 a 2
+C 0x5ED2 de -1 a 1
+L 0x5EDA rebota_fin  Se apunta
+B 0x5F20 ===== EL VIENTO Y EL EFECTO =====
+L 0x5F20 viento  Gira la bola hacia donde sopla el viento, entre 1 y 7 direcciones, y luego el efecto; en el green lo usa para las cuestas
+C 0x5F24 el putter vuela a ras de suelo: no le afecta
+C 0x5F27 ni al PW
+C 0x5F30 no ha dado en un arbol
+L 0x5F37 viento_angulo  El angulo entre la bola y el viento
+C 0x5F42 viento menos bola
+C 0x5F45 mas 76
+L 0x5F47 viento_lado  Por que lado esta mas cerca
+C 0x5F49 por arriba
+C 0x5F4C por el otro lado
+C 0x5F51 76 menos el angulo
+L 0x5F52 viento_fuerza  De lado empuja mas que de cara o a favor
+C 0x5F56 pasado el cuarto de vuelta, vuelve a bajar
+C 0x5F59 38 menos el angulo
+L 0x5F5A viento_multiplica  Por la velocidad
+C 0x5F62 entre 18
+C 0x5F6A algo
+C 0x5F6C por lo menos 1: tambien con el viento a cero
+L 0x5F6E viento_tope  Y como mucho 7
+L 0x5F74 viento_gira  Hacia el lado del viento
+C 0x5F80 no se pasa
+C 0x5F82 menos 75: al pasar de 76 se salta una
+L 0x5F86 viento_gira_atras  Hacia los numeros bajos
+L 0x5F8C viento_da_la_vuelta  Mas 75
+L 0x5F90 viento_cero  El 0 no existe
+L 0x5F92 viento_guarda  La direccion nueva: los pasos otra vez, y el efecto
+C 0x5F9B los pasos otra vez
+L 0x5FA6 efecto  El efecto elegido: a un lado o al otro, de 1 a 3 direcciones o de 4 a 6
+C 0x5FAB recto
+C 0x5FAC a la izquierda
+L 0x5FB1 efecto_derecha  1 con el efecto suave y 4 con el fuerte
+C 0x5FBB y de 0 a 2 mas
+C 0x5FC5 se pasa de 76
+C 0x5FC9 menos 76
+L 0x5FCB efecto_guarda  La direccion nueva y sus pasos
+L 0x5FD8 efecto_izquierda  Lo mismo hacia el otro lado
+L 0x5FDD efecto_izquierda_suma  1 o 4
+C 0x5FE7 y de 0 a 2 mas
+C 0x5FF3 el 0 no existe
+L 0x5FF6 efecto_izquierda_mira  Se pasa por abajo
+C 0x5FF8 mas 76
+L 0x5FFC lee_par  Dos bytes de IX a HL
+L 0x6003 mira_punto  El punto de 0xE002, en el acarreo
+C 0x600D y uno mas: el bit sale por arriba
+L 0x600F mira_punto_bit  Hasta el
+L 0x6014 mira_alrededor  Los ocho puntos que rodean a la bola: 0xAA o 0x55 son los cuadritos de fuera
+C 0x6018 las ocho parejas
+L 0x601F alrededor_punto  Uno
+C 0x6024 la columna
+C 0x602A la fila
+C 0x6034 encendido o apagado
+C 0x6039 a un bit
+L 0x6057 rellena  Vacia una zona de puntos encendidos desde 0xE002, fila a fila; guarda en la pila los tramos de arriba y de abajo que quedan por mirar
+L 0x605B rellena_tramo  Un tramo
+C 0x605E ya esta vacio
+L 0x6061 rellena_izquierda  Hasta el borde izquierdo del tramo
+C 0x6065 el de la pantalla
+C 0x606E sigue
+L 0x6074 rellena_empieza  Sin semillas de este tramo
+L 0x607E rellena_punto  Un punto, y mira el de arriba y el de abajo
+C 0x6084 la primera fila del campo
+C 0x6096 sigue el mismo tramo de arriba
+L 0x609C rellena_arriba_vuelve  A su fila
+L 0x60A2 rellena_arriba  La fila de arriba
+C 0x60A9 vacio
+C 0x60AE su sitio, a la pila
+L 0x60B8 rellena_arriba_fin  A su fila
+L 0x60BC rellena_abajo  La fila de abajo
+C 0x60BF la ultima fila
+C 0x60D4 sigue el mismo tramo de abajo
+L 0x60DA rellena_abajo_vuelve  A su fila
+L 0x60E0 rellena_abajo_mira  Uno nuevo
+C 0x60E7 vacio
+C 0x60EC su sitio, a la pila
+L 0x60F6 rellena_abajo_fin  A su fila
+L 0x60FA rellena_derecha  El punto de la derecha
+C 0x60FE el borde de la pantalla
+C 0x6103 encendido
+L 0x6106 rellena_otra  Otra semilla de la pila
+C 0x6109 una menos
+C 0x610B ninguna: ha acabado
+L 0x6116 hay_punto  El punto de 0xE002, en el acarreo
+L 0x612E compara_golpes  Los golpes de los dos jugadores en el hoyo que acaba
+C 0x6131 los del jugador 2, 18 bytes mas alla
+L 0x6136 tapa_campo  Las 18 filas del campo con el caracter 0xFF: se dibuja sin que se vea
+L 0x6142 casillas_campo  Cada casilla del campo con su caracter: aparece lo dibujado
+C 0x6145 los tres tercios; el primero empieza en 0xC0
+L 0x6149 casillas_una  Una
+L 0x6153 borra_rotulo  Dos espacios en el 1P o el 2P
+C 0x6158 un jugador: no hay rotulo
+C 0x615C en la mitad del que tira
+L 0x6169 parpadeo_lento  El parpadeo mientras se apunta
+L 0x616C parpadeo_periodo  Con el periodo DE
+B 0x6175 ===== APUNTAR Y FUERZA =====
+L 0x6175 apunta  Direccion y fuerza; con el boton 2 se vuelve al paso anterior
+C 0x617A parpadea despacio
+L 0x617D apunta_direccion  La direccion
+C 0x618A con el boton 1
+C 0x618F en el green no hay palo que elegir
+C 0x6193 tira la vuelta
+C 0x6194 y a elegir palo
+L 0x6197 apunta_fuerza  La fuerza, con el parpadeo rapido
+C 0x61A8 con el boton 1
+C 0x61B1 otra vez la direccion
+L 0x61B3 apunta_fin  El rotulo, puesto
+L 0x61BB pasos_del_angulo  De puntos a pasos: en diagonal hacen falta menos
+C 0x61BF la tabla empieza en 0x5C32
+L 0x61C3 pasos_angulo_busca  El de este angulo
+C 0x61CD entre 255
+C 0x61D3 y uno mas
+L 0x61D8 pinta_rotulos  1P, y 2P si hay dos jugadores
+C 0x61E7 no hay segundo
+B 0x61F9 ===== LA PARTIDA =====
+L 0x61F9 partida  Una partida desde cero: hoyo 1, sin golpes y la tarjeta vacia
+C 0x61F9 el primer hoyo
+C 0x6220 los 36 hoyos de la tarjeta y uno mas
+C 0x6223 0xFF: sin jugar
+C 0x622B los resultados del panel, en blanco
+C 0x6231 espacios
+L 0x623F hoyo  Un hoyo: numeros del panel, dibujo desde arriba, y golpes hasta el green
+C 0x6242 se queda quien tiene el honor y quien tiraba
+C 0x6247 lo fijo del modo
+C 0x624E y de color
+C 0x6266 los golpes que se permiten: el par mas 7
+C 0x6269 los datos del hoyo a la RAM
+L 0x626C hoyo_copia  Hasta el 0xFE
+C 0x6277 detras del par y los metros
+C 0x627D el hoyo, el par y los metros
+C 0x6280 las bolas, quitadas
+C 0x628B el viento
+C 0x628E WAIT A MOMENT
+C 0x6297 lo dibuja
+C 0x62A2 la bola en el suelo
+C 0x62A9 la fila del hoyo dentro del dibujo
+C 0x62AD el centro, seis filas mas abajo
+C 0x62B5 cuatro columnas mas
+C 0x62BA y el centro, siete mas
+C 0x62C3 el agujero, al azar cerca del centro
+C 0x62C6 siete columnas
+C 0x62CC de -2 a 4
+C 0x62D4 diez filas
+C 0x62DA de -5 a 4
+C 0x62E1 el centro del sprite
+C 0x62EB el punto del agujero
+C 0x62F7 el mismo color de tinta, y negro debajo
+C 0x62FC el agujero, un punto
+C 0x6302 la bola, una fila mas arriba
+C 0x630B hay otro jugador
+C 0x630D la suya en el mismo sitio
+C 0x6316 la bandera
+C 0x631B amarilla
+C 0x6330 el W1
+L 0x633B golpe_siguiente  Quien tira, y un golpe mas
+C 0x6341 el golpe que va a dar
+C 0x634C se ha pasado de los permitidos
+C 0x6352 en match play, ya no puede ganar el hoyo
+C 0x6358 hacia donde y con que palo
+C 0x635B el parpadeo, despacio
+L 0x636B elige_palo  El palo
+C 0x6371 se guarda por si se arranco con SELECT
+C 0x637E el boton 2, sin usar
+C 0x638C con el putter suena otra cosa
+L 0x6390 suena_golpe  El golpe
+L 0x6392 da_golpe  Suena y sale
+C 0x639B todo el vuelo
+C 0x639E sin sombra
+C 0x63AB en un bunker, se separa del borde
+C 0x63B1 el centro de la bola contra el centro del green
+C 0x63B7 a la derecha
+L 0x63BB mira_green  Menos de 12 columnas
+C 0x63C7 y las filas
+L 0x63CC mira_green_filas  Menos de 8 filas: esta en el green
+L 0x63D0 no_esta_en_el_green  El mensaje de donde ha caido, y otro golpe
+L 0x63D6 en_el_green  Se apunta en su bit
+C 0x63DB el jugador 2
+L 0x63E1 en_el_green_2  El suyo
+L 0x63E3 mira_agujero  Si se ha parado justo en el agujero, ha entrado
+C 0x63ED y la fila
+C 0x63F1 dentro
+L 0x63F4 mira_los_dos  Hasta que esten los dos
+C 0x63F8 han acabado los dos
+C 0x63FC sin pasar por el green
+C 0x6400 los dos en el green
+C 0x6404 falta uno
+C 0x6407 un momento
+C 0x6412 la velocidad del viento, fuera del panel
+C 0x6415 WAIT A MOMENT
+C 0x641B y a patear
+L 0x641E hoyo_acabado  El hoyo siguiente
+C 0x6422 el honor, y en match play de quien ha sido
+C 0x642A tras el hoyo 9
+C 0x642E y tras el 18
+L 0x6432 mira_tarjeta  La tarjeta, menos en match play
+L 0x643C mira_final  Si ya se sabe quien gana
+C 0x644A quedan hoyos
+L 0x644D fin_partida  A la portada, con la pantalla apagada
+C 0x644D espera la interrupcion
+L 0x6456 mira_desempate  Al acabar los 18 empatados se juegan otra vez los hoyos 16, 17 y 18
+C 0x645B un jugador
+C 0x645F antes del 17 no hay nada que mirar
+C 0x6466 ya esta en el desempate
+C 0x646D no se han acabado
+C 0x6475 no van empatados: hay ganador
+C 0x647F a golpes, la tarjeta ya lo ha dicho
+C 0x6480 ENTER PLAY OFF
+C 0x6486 256 esperas
+L 0x648C desempate_mira  En el desempate, gana el primero que se adelante
+C 0x6493 hay ganador
+C 0x649B quedan hoyos
+C 0x649C otra vez al 16
+L 0x64A0 ganador  WINNER IS PLAYER 1, o 2
+C 0x64AB a golpes se va a la portada sin esperar: el mensaje no llega a leerse
+C 0x64AE en match play, la cifra de la ventaja
+C 0x64B4 no esta en el lado del 1
+C 0x64BA y el 1 se cambia por un 2
+C 0x64C0 256 esperas
+C 0x64C5 GAME OVER
+L 0x64EA vuelve_al_16  Prepara el desempate: el hoyo 16 otra vez, y en match play aunque se jugara a golpes
+C 0x64EA los resultados, en blanco
+C 0x64F5 los datos: dos 0xFE por hoyo
+L 0x64FA vuelve_busca  Hacia atras hasta el septimo 0xFE
+C 0x6502 el byte de detras
+C 0x650C el hoyo 16
+C 0x6517 desde ahora, match play
+L 0x6521 borra_hueco  Cuatro espacios en el panel, donde va el viento
+L 0x652D honor  El que ha hecho menos golpes tira primero en el hoyo siguiente
+C 0x6536 la casilla del hoyo siguiente
+C 0x653D los del 1 contra los del 2
+C 0x6540 iguales
+C 0x6542 menos los del 2
+L 0x6544 honor_1  El jugador 1
+C 0x6548 ya tira el
+L 0x654C honor_cambia  Se cambian los datos de los dos
+L 0x6551 honor_2  El jugador 2
+C 0x6555 ya tira el
+L 0x655B honor_igual  Empate: lo guarda quien lo tenia
+L 0x6561 honor_mensaje  En match play, de quien ha sido el hoyo
+C 0x656A de ninguno
+C 0x656C THIS HOLE FOR 1P
+C 0x6572 la cifra
+C 0x657A el jugador 2
+L 0x6580 honor_mensaje_2  2P
+L 0x6582 honor_cifra  La cifra en su sitio
+C 0x6585 segundo y medio
+C 0x658A la ventaja en el panel
+L 0x6593 honor_empate  THIS HOLE IS DRAW
+L 0x65CE dentro_desde_fuera  Ha entrado sin pasar por el green, o se han acabado los golpes
+C 0x65D5 se han acabado
+C 0x65D8 de un golpe: ya saldra HOLE IN ONE
+C 0x65DC CHIP IN
+L 0x65E2 dentro_espera  Y se apunta
+L 0x65EF dentro_sigue  El otro jugador
+L 0x65F2 hoyo_perdido  En match play, lo deja
+L 0x65F7 apunta_acabado  El jugador que tira ha acabado el hoyo
+C 0x65FA el jugador 2
+C 0x65FE acabado
+C 0x6600 y como si estuviera en el green
+L 0x6603 apunta_acabado_2  Lo mismo para el 2
+L 0x6608 salta_cuestas  Nadie va al green: se saltan los datos de las cuestas
+L 0x660B salta_cuestas_byte  Hasta el 0xFE
+L 0x6617 pinta_numeros  El hoyo, el par y los metros en el panel
+C 0x661C una cifra
+C 0x661E del 10 en adelante
+C 0x6624 el 1
+L 0x662A numeros_hoyo  La cifra del hoyo
+C 0x6632 el par, 3, 4 o 5
+C 0x663D las tres cifras de los metros
+C 0x6644 su sitio en el panel
+L 0x668A mensaje_terreno  Donde ha caido la bola: bunker, calle, rough o arbol
+C 0x6690 un bunker
+C 0x6694 INTO BUNKER
+L 0x669A terreno_calle  La calle
+C 0x669E ON FAIRWAY
+L 0x66A4 terreno_rough  El rough
+C 0x66A8 ON ROUGH
+L 0x66AE terreno_arbol  Un tronco
+L 0x66B2 terreno_bajo_arbol  UNDER TREE
+L 0x66B8 terreno_copa  O una copa
+L 0x66BD terreno_pinta  Segundo y medio, y se queda puesto
+L 0x66E8 hoyo_en_uno  HOLE IN ONE y CONGRATULATIONS
+C 0x66E8 HOLE IN ONE
+C 0x66EE segundo y medio
+C 0x66F3 CONGRATULATIONS
+C 0x66F9 y otro segundo y medio
+L 0x66FF ya_perdido  En match play, sale con acarreo si el otro ya acabo con menos golpes
+C 0x6704 no es match play
+C 0x6707 no ha acabado ninguno
+C 0x670B los suyos contra los de aqui
+L 0x670D mira_ventaja  En match play se acaba en cuanto la ventaja no se puede remontar
+C 0x6712 no es match play
+C 0x6716 el hoyo que toca
+C 0x671B ventaja y hoyo: 19 es que aun se puede empatar
+C 0x671F ya no: hay ganador
+L 0x6722 fin_y_espera  GAME OVER y a esperar el boton
+C 0x6728 con cualquiera de los dos mandos
+L 0x672C fin_espera  Hasta que se pulse
+C 0x6734 pantalla apagada
+C 0x6737 la pila desde el principio
+L 0x674E espera_interrupcion  Enciende la interrupcion, espera una y vuelve al que llamo con la pila limpia
+C 0x674E el codigo de `jp`
+C 0x6750 en H.KEYI
+C 0x6753 y adonde
+C 0x6759 HL = quien llamo
+C 0x675D R1 = 0xE2: con interrupcion
+L 0x6764 espera_parada  Aqui se queda
+L 0x6766 interrupcion  La unica interrupcion del juego: la apaga y vuelve a quien llamo a 0x674E
+C 0x6766 la pila donde estaba
+C 0x676A R1 = 0xC2: sin interrupcion
+C 0x6770 quien llamo
+C 0x6773 en el hueco de la pila
+L 0x6775 pide_palo  SELECT CLUB: arriba y abajo cambian de palo, el boton lo elige
+C 0x677B el mensaje
+C 0x6781 dos letras por palo
+L 0x6786 palo_busca  Las suyas
+C 0x678F en el panel
+C 0x6792 en la mitad del que tira
+L 0x679F palo_espera  Los mandos
+C 0x67A6 elegido
+C 0x67AB arriba
+C 0x67AF suena
+C 0x67B5 el siguiente
+C 0x67B6 del W1
+C 0x67BA al putter
+L 0x67BC palo_pone  Lo pinta
+L 0x67C1 palo_abajo  Abajo
+C 0x67C5 suena
+C 0x67CB el anterior
+C 0x67CE del putter al W1
+L 0x67D0 palo_pone_2  Lo pinta
+L 0x67D5 palo_elegido  Pasa el nombre a las letras blancas
+C 0x67DE lo que hay escrito
+C 0x67E1 las blancas estan 48 caracteres antes
+C 0x67EA la otra letra
+L 0x67F3 borra_mensaje  17 espacios en la fila de los mensajes
+C 0x67F6 el espacio
+C 0x67F8 17 casillas
+L 0x67FF pinta_mensaje  17 caracteres desde HL en la fila de los mensajes
+C 0x67FF fila 5, columna 10
+C 0x6802 17 caracteres
+B 0x6834 ===== LA BOLA EN PANTALLA =====
+L 0x6834 pinta_bola  Las bolas en el suelo: la del que tira y la del otro
+C 0x6841 su fila
+C 0x6844 su columna
+C 0x6847 su dibujo
+C 0x684A blanca
+C 0x6851 la del otro
+C 0x6857 del tamano de siempre
+C 0x685B roja
+L 0x6869 cambia_colores  Si tira el jugador 2, la suya es la roja
+C 0x686E tira el 1
+C 0x686F roja
+C 0x6873 la del otro, blanca
+L 0x6878 pinta_bola_aire  La bola a su altura, y la sombra en el suelo
+C 0x687B la fila menos la altura
+C 0x6883 la altura
+C 0x6887 un tamano cada seis puntos
+C 0x688C cuatro caracteres por dibujo
+C 0x6891 el dibujo
+C 0x6894 la sombra, 0x28 mas alla
+C 0x6899 las dos en la misma columna
+C 0x68A5 la sombra, en el suelo
+C 0x68A8 negra
+C 0x68AC blanca
+C 0x68B3 la bandera
+C 0x68B9 su dibujo
+C 0x68BD amarilla
+C 0x68C1 la del otro
+L 0x68CF propone  La direccion al hoyo, su distancia y el palo que propone el juego
+C 0x68CF arriba a la derecha
+C 0x68DD el hoyo esta a la izquierda
+C 0x68DF a la derecha, en positivo
+L 0x68E3 propone_izquierda  Uno mas
+L 0x68E4 propone_filas  Y las filas
+C 0x68EF el hoyo esta mas arriba
+C 0x68F1 mas abajo: dos mas
+C 0x68F3 en positivo
+L 0x68F5 propone_distancia  La raiz de la suma de los cuadrados
+C 0x68FA filas al cuadrado
+C 0x6903 columnas al cuadrado
+C 0x6907 la suma
+C 0x6908 y su raiz
+C 0x6917 filas * 256 / columnas
+C 0x691F 0x006C: tangente de 23 grados
+C 0x6926 casi horizontal
+C 0x692B 0x0268: tangente de 67 grados
+C 0x6933 en diagonal
+C 0x6935 casi vertical
+L 0x6936 propone_sector  Solo ocho direcciones
+C 0x693F la horizontal de cada cuadrante
+L 0x6942 propone_base  La del suyo
+C 0x694B horizontal: ya esta
+C 0x694D nueve direcciones por sector
+C 0x694F hacia arriba o hacia abajo
+C 0x6957 al reves
+L 0x6959 propone_gira  Una vez en diagonal, dos en vertical
+L 0x695C propone_gira_mas  Nueve mas
+L 0x6961 propone_horizontal  Tal cual
+L 0x6962 propone_direccion  La direccion propuesta
+C 0x6968 en el green, nada mas
+C 0x696F se arranco sin SELECT
+C 0x6974 el del jugador que tira
+C 0x6977 el ultimo palo que uso
+L 0x697C propone_palo  El primero que llega
+C 0x6980 trece palos
+L 0x6987 propone_palo_mira  Uno
+C 0x698D no llega
+C 0x6990 el siguiente
+L 0x6992 propone_palo_tope  Como mucho el 13
+L 0x6999 propone_palo_pone  Y en un bunker, siempre el SW
+C 0x69A0 no esta en un bunker
+C 0x69A2 el SW
+L 0x69A7 propone_hoyo_raro  En los hoyos 6 y 11 el primer golpe apunta a otro lado
+C 0x69AA el 6
+C 0x69AE el 11
+C 0x69B5 solo el primer golpe
+C 0x69B6 la 29: arriba a la derecha
+B 0x69CD ===== SONIDO =====
+L 0x69CD suena  El sonido A: sus 14 registros al PSG; la envolvente lo apaga sola
+C 0x69CF la tabla empieza en 0x69F9
+C 0x69D2 14 bytes por sonido
+L 0x69D5 suena_busca  El suyo
+C 0x69DA desde el registro 0
+L 0x69DC suena_registro  Un registro
+C 0x69DF su valor
+C 0x69E5 el siguiente
+C 0x69EA el del golpe
+C 0x69ED cambia con el palo
+C 0x69F0 el ruido, mas grave cuanto mas largo
+C 0x69F3 el registro 6, el periodo del ruido
+L 0x6A5B suena_boton  El sonido 6
+L 0x6A61 suena_cambio  El sonido 7
+L 0x6A67 apaga_pantalla  R1 = 0x82
+L 0x6A69 pone_r1  B al registro 1
+L 0x6A6F enciende_pantalla  R1 = 0xC2
+B 0x6A73 ===== LA FLECHA =====
+L 0x6A73 parte_direccion  De la direccion (1 a 76) al cuadrante y al angulo (1 a 19)
+L 0x6A78 parte_cuadrante  Un cuadrante menos
+C 0x6A79 19 direcciones
+C 0x6A7F todavia hay mas
+L 0x6A81 parte_angulo  Lo que sobra
+C 0x6A83 los cuadrantes pares van al reves
+C 0x6A88 20 menos el angulo
+L 0x6A8B parte_guarda  El angulo
+L 0x6A93 dibuja_flecha  Dibuja la flecha de la direccion 0xE059 con la rutina de lineas, en cuatro caracteres libres, y la deja en 0xE600 lista para un sprite
+C 0x6A96 los caracteres 0x55 y 0x56 del primer tercio
+C 0x6A99 llenos
+C 0x6AA1 y los 0x75 y 0x76
+C 0x6AAF de donde sale
+C 0x6AB9 cuanto mide
+C 0x6AC2 hacia que lado
+C 0x6ACD a la izquierda
+C 0x6ACF a la derecha
+L 0x6AD2 flecha_izquierda  Restando
+L 0x6AD3 flecha_filas  El otro extremo
+C 0x6AD6 y si sube o baja
+C 0x6AE1 sube
+C 0x6AE3 baja
+L 0x6AE6 flecha_sube  Restando
+L 0x6AE7 flecha_linea  La linea
+C 0x6AED los dos caracteres de arriba
+C 0x6AF6 los dos de abajo
+C 0x6AFC un sprite va por columnas: se cambian los dos de en medio
+L 0x6B04 flecha_cambia  Un byte por otro
+C 0x6AFE el segundo caracter
+C 0x6B01 y el tercero
+C 0x6B06 el del tercero
+C 0x6B07 al segundo
+C 0x6B09 y al reves
+C 0x6B0C los ocho
+L 0x6B0F flecha_par  Dos bytes de la tabla HL, el par A
+L 0x6B10 flecha_par_busca  El suyo
+C 0x6B14 el primero, a D
+C 0x6B16 el segundo, a E
+L 0x6B18 flecha_signo  El signo de este cuadrante
+L 0x6B1C flecha_signo_busca  El suyo
+L 0x6B20 flecha_lee  16 bytes de la VRAM, al reves: la linea, encendida
+C 0x6B25 lo apagado, encendido
+L 0x6B22 flecha_lee_byte  Un byte
+B 0x6B74 ===== DIRECCION, VIENTO Y FUERZA =====
+L 0x6B74 pide_direccion  SELECT DIRECTION: izquierda y derecha mueven la flecha una de 76, arriba y abajo un cuarto de vuelta
+C 0x6B77 el mensaje
+L 0x6B7D direccion_flecha  La flecha, saliendo de la bola
+C 0x6B89 16 columnas a la izquierda y 16 filas arriba de su centro
+C 0x6B8F el dibujo 0x20
+C 0x6B94 negra
+C 0x6B9C abajo a la derecha
+C 0x6BA0 16 mas en los dos
+L 0x6BA6 direccion_arriba_derecha  Arriba a la derecha
+C 0x6BAA 16 columnas mas
+L 0x6BB0 direccion_abajo_izquierda  Abajo a la izquierda
+C 0x6BB4 16 filas mas
+L 0x6BB8 direccion_pinta  Su sprite
+C 0x6BBE a los dibujos 0x20-0x23
+C 0x6BC1 32 bytes
+L 0x6BCA direccion_espera  Los mandos
+C 0x6BD1 un boton
+C 0x6BD6 nada
+C 0x6BDB no es derecha
+C 0x6BE3 una mas
+L 0x6BE6 direccion_izquierda  Izquierda
+C 0x6BF0 una menos
+L 0x6BF3 direccion_arriba  Arriba
+C 0x6BFD un cuarto de vuelta menos
+L 0x6C01 direccion_abajo  Abajo
+C 0x6C03 en diagonal no hace nada
+C 0x6C0B un cuarto de vuelta mas
+L 0x6C0D direccion_vuelta  De 1 a 76
+C 0x6C11 no se pasa
+C 0x6C15 menos 76
+L 0x6C19 direccion_mas_76  Por debajo de 1
+L 0x6C1B direccion_guarda  Y a pintarla otra vez
+L 0x6C24 direccion_elegida  El boton 2 es para volver atras
+C 0x6C2B se apunta
+L 0x6C2C direccion_fin  Sin mensaje
+L 0x6C30 quita_flecha  La flecha, vacia y fuera
+L 0x6C40 quita_viento  La flecha del viento, vacia
+L 0x6C4B viento_nuevo  Al empezar cada hoyo: direccion y velocidad del viento al azar
+C 0x6C4B la "M" de metros
+C 0x6C59 76 direcciones
+C 0x6C5E de 1 a 76
+C 0x6C65 su flecha, igual que la de apuntar
+C 0x6C68 en el panel, columna 216
+C 0x6C6C el dibujo 0x24
+C 0x6C71 blanca
+C 0x6C7F abajo a la derecha
+C 0x6C83 16 mas en los dos
+L 0x6C88 viento_arriba_derecha  Arriba a la derecha
+C 0x6C8C 16 columnas mas
+L 0x6C91 viento_abajo_izquierda  Abajo a la izquierda
+C 0x6C95 16 filas mas
+L 0x6C98 viento_pinta  Su sprite
+C 0x6C9F a los dibujos 0x24-0x27
+C 0x6CB1 un numero al azar
+C 0x6CB4 de 0 a 99
+C 0x6CBC entre diez
+C 0x6CC1 las unidades mandan en el vuelo
+C 0x6CC5 las decimas solo se ven
+C 0x6CC9 el punto
+C 0x6CCF de 0 a 9
+C 0x6CD3 y la cifra
+L 0x6CE8 pide_fuerza  SELECT POWER: la barra sube y baja sola; el boton la para. Mientras, izquierda y derecha cambian el efecto
+C 0x6CEB el mensaje
+C 0x6CF3 en el green no hay efecto
+C 0x6CF5 el color del dibujo del efecto
+C 0x6CFB azul oscuro sobre blanco
+C 0x6D00 recto
+C 0x6D08 columna 232
+C 0x6D0A fila 64
+C 0x6D0F 120 filas
+L 0x6D11 fuerza_borra  La barra, vacia
+C 0x6D22 rojo y negro
+C 0x6D2E a que se suelte
+C 0x6D34 seis efectos
+C 0x6D39 las maderas
+C 0x6D3D no tienen el de hacia atras
+L 0x6D3E fuerza_sube  Sube
+L 0x6D40 fuerza_sube_fila  Una fila, y mira los mandos
+C 0x6D4B llena
+C 0x6D56 y ahora baja
+L 0x6D58 fuerza_baja_fila  Una fila
+C 0x6D63 vacia
+C 0x6D6D y otra vez
+L 0x6D6F fuerza_mira  Una espera y los mandos; con un boton no vuelve al bucle
+C 0x6D7D ningun boton
+C 0x6D7F fuera del bucle de la barra
+C 0x6D81 el boton 2
+C 0x6D85 se vuelve a la direccion
+L 0x6D89 fuerza_elegida  La fila donde estaba la barra
+C 0x6D8C el parpadeo, a un periodo intermedio
+L 0x6DA0 efecto_cambia  Sin boton: el efecto
+C 0x6DA4 no es derecha
+C 0x6DAC el siguiente
+C 0x6DB1 hasta el ultimo
+C 0x6DB5 y vuelta al primero
+L 0x6DB9 efecto_anterior  Izquierda
+C 0x6DBB no es izquierda
+C 0x6DC3 el anterior
+C 0x6DC6 del primero al ultimo
+L 0x6DC9 efecto_pone  Lo pinta
+L 0x6DD3 efecto_atras  Abajo
+C 0x6DDA con las maderas no
+C 0x6DDD hacia atras
+L 0x6DE1 efecto_recto  Arriba
+C 0x6DE4 recto
+L 0x6DE8 pinta_efecto  El dibujo del efecto en el caracter que toca
+C 0x6DED en el green, nada
+C 0x6DEF ocho bytes cada uno, desde 0x574C
+C 0x6DF2 ocho
+L 0x6DF9 pinta_efecto_busca  El suyo
+C 0x6DFC el caracter 0xFD del primer tercio: fila 7, columna 29, encima de la barra
+B 0x6E07 ===== DOS JUGADORES =====
+L 0x6E07 quien_tira  Tira el que falta por llegar al green, o por acabar; si faltan los dos, el que esta mas lejos, y a la misma distancia el del honor
+C 0x6E0C un jugador: siempre el
+C 0x6E12 en el green
+C 0x6E15 quien esta ya en el green
+C 0x6E17 ninguno
+C 0x6E19 solo el 2: tira el 1
+C 0x6E1D solo el 1: tira el 2
+L 0x6E1F quien_tira_green  Quien ha acabado
+C 0x6E22 ninguno
+C 0x6E24 solo el 2
+L 0x6E28 quien_tira_lejos  Las dos distancias
+C 0x6E2E no son iguales
+C 0x6E30 el honor
+L 0x6E1B quien_tira_1  Con Z, el 1
+L 0x6E34 quien_tira_compara  El que esta mas lejos
+L 0x6E38 pone_jugador_1  Tira el 1
+C 0x6E3A ya le tocaba
+L 0x6E3D cambia_jugador  Con sus datos
+L 0x6E41 pone_jugador_2  Tira el 2
+C 0x6E43 ya le tocaba
+L 0x6E48 cambia_datos  Cambia los datos de los dos: bola, golpes, resultado, terreno y distancia
+C 0x6E56 los golpes y el resultado
+C 0x6E65 los del otro
+C 0x6E6D el terreno
+C 0x6E7B la distancia
+L 0x6E8A distancias  La distancia al hoyo de los dos; sale comparando la del 1 con la del 2
+C 0x6EA1 la bola, como estaba
+C 0x6EB0 tira el 2
+C 0x6EB4 al reves
+L 0x6EB5 distancias_compara  La del 1 menos la del 2
+B 0x6ED9 ===== EL GREEN =====
+L 0x6ED9 green  El green de cerca, ocho veces mas grande: cuestas, bandera, bolas y a patear hasta que acaben
+C 0x6EDD sin bandera
+C 0x6EE0 las bolas, fuera
+C 0x6EEC el color del sprite 0 en la VRAM
+C 0x6EF2 todo el campo encendido
+C 0x6EF5 verde claro fuera y verde medio dentro
+C 0x6EFA sin que se vea
+C 0x6F00 el contorno, siempre el mismo
+C 0x6F06 15 puntos
+C 0x6F0B y uno mas
+C 0x6F13 limpia el centro de golpe
+C 0x6F16 y rellena lo que falta hasta la curva
+C 0x6F20 las cuestas
+C 0x6F23 y ahora aparece todo
+C 0x6F29 el agujero, al centro del sprite
+C 0x6F30 la bola del que tira
+C 0x6F36 y la del otro
+C 0x6F3F el agujero grande
+C 0x6F42 PT en el panel
+C 0x6F51 un jugador
+C 0x6F53 y en la mitad del 2
+L 0x6F5D putt  Un golpe en el green
+C 0x6F5F el putter del green
+C 0x6F65 el golpe que va a dar
+C 0x6F73 se ha pasado de los permitidos
+C 0x6F79 en match play, ya no puede ganar el hoyo
+C 0x6F7C en match play, si se da por buena
+C 0x6F82 hacia donde
+C 0x6F88 direccion y fuerza
+C 0x6F8B puede saltar por encima del agujero
+C 0x6F90 suena
+C 0x6F93 de la barra a la fuerza: 184 menos la fila
+C 0x6F9A de puntos a pasos
+C 0x6FA0 los pasos, uno a uno
+C 0x6FA3 en columnas
+C 0x6FA7 y en filas
+C 0x6FAF por lo menos uno
+L 0x6FB2 putt_empieza  Los pasos, a B
+C 0x6FB7 12 pasos por la cuesta
+C 0x6FBF un freno cada ocho pasos
+C 0x6FC8 9 menos los pasos entre ocho: cuanto mas fuerte, menos espera
+C 0x6FCB no baja de cero
+L 0x6FCE putt_freno  De 0 a 9
+C 0x6FD1 ocho pasos
+L 0x6FD6 putt_paso  Un paso de la bola
+C 0x6FDD la columna
+C 0x6FE7 y la fila
+C 0x6FF1 la espera de este paso
+C 0x6FF7 no esta en el agujero
+C 0x6FF9 en el agujero, mas rapido
+L 0x6FFB putt_espera  Y mira si pisa el agujero
+C 0x7003 no
+C 0x7009 pisar el agujero gasta un paso de mas
+L 0x7013 putt_ultimo  Le queda uno
+L 0x7015 putt_pisa  Sigue
+L 0x7019 putt_fuera  Ha salido del agujero o no lo ha tocado
+C 0x701D no lo ha tocado
+C 0x701F lo ha rozado: gira
+C 0x7028 ya ha saltado
+C 0x702B con 15 pasos o mas por delante, salta
+L 0x7030 putt_roza  Ya esta fuera
+L 0x7034 putt_sigue  El paso siguiente
+C 0x7038 las cuestas
+C 0x703C los bordes
+C 0x7043 aun no toca frenar
+C 0x704E 10 no se usa
+C 0x7052 se queda en 9
+L 0x7053 putt_frena  Mas espera
+L 0x7056 putt_otro  Quedan pasos
+C 0x705A se ha parado
+C 0x705F no esta en el agujero: otro golpe
+C 0x7062 dentro
+L 0x706A putt_borde  En el borde de la pantalla la bola se para, menos en el izquierdo
+C 0x706E por la izquierda
+C 0x7072 una columna adentro, y sigue: aqui falta el salto que tienen los otros tres bordes
+L 0x7073 putt_borde_derecha  Por la derecha
+L 0x707A putt_borde_arriba  Por arriba
+C 0x7080 una fila adentro
+L 0x7083 putt_borde_abajo  Por abajo
+C 0x7085 esta dentro
+L 0x7086 putt_borde_para  Fuera del bucle, y otro golpe
+L 0x708A salta_agujero  Va demasiado fuerte: la bola salta por encima del agujero
+C 0x708C suena
+C 0x708F un tamano mayor
+C 0x7094 sube
+C 0x7099 y otro
+C 0x70A3 baja
+C 0x70A8 y al suelo
+L 0x70B5 salta_sube  Tres filas mas arriba
+L 0x70BF salta_pinta  Se ve
+L 0x70C3 salta_baja  Tres filas mas abajo
+L 0x70CF pisa_agujero  C: cuantos de los dos puntos del centro de la bola estan en negro
+C 0x70D8 una fila mas abajo
+C 0x70DF negro
+L 0x70E4 pisa_agujero_2  Y una columna a la derecha
+C 0x70EE negro
+L 0x70F3 pisa_agujero_fin  La bola, como estaba
+L 0x70F8 da_por_buena  En match play se puede dar por metida la bola del contrario: HIS BALL IS OK ?
+C 0x70FD no es match play
+C 0x70FF la interrogacion, al caracter 0x27
+C 0x7105 ocho bytes
+C 0x710D alguno ha acabado
+C 0x710F ninguno
+C 0x7117 el que falta, con un golpe menos que el otro
+C 0x7118 si aun puede ganar, no se pregunta
+C 0x7119 contesta el contrario
+C 0x711C la pregunta
+C 0x7123 un boton: que si
+C 0x7125 no: sigue tirando
+L 0x7129 da_por_buena_si  Se acaba el hoyo con ese golpe
+L 0x7130 da_por_buena_ninguno  No ha acabado ninguno: se pregunta al que va a tirar por la bola del otro
+C 0x7137 los mismos golpes
+C 0x7139 lleva mas
+L 0x713A da_por_buena_cerca  Solo si la del otro esta a menos de 40 puntos
+C 0x7147 que no
+C 0x714B este golpe no lo da
+C 0x714F y al otro se le cuenta uno
+C 0x7153 la bola del otro, quitada
+C 0x715C sus golpes
+L 0x7162 pregunta  Un boton es que si (A distinto de 0); una direccion, que no
+L 0x7172 pregunta_espera  Hasta que se conteste
+C 0x7180 nada
+C 0x7182 no
+L 0x7183 pregunta_fin  Sin parpadeo
+L 0x718D cambia_mando  Pasa el mando al otro jugador
+L 0x7196 pinta_pregunta  HIS BALL IS OK ?
+L 0x71AE bola_dentro  La bola, dentro: suena, se quita y se apuntan los golpes
+C 0x71B5 se han acabado los golpes: no suena
+C 0x71B7 el quinto sonido
+L 0x71BC dentro_quita  Sin bola ni sombra
+C 0x71C8 casi dos segundos
+L 0x71CD apunta_golpes  El resultado y la tarjeta
+C 0x71D9 la casilla de este hoyo
+C 0x71DD el jugador 2
+C 0x71E1 en la del 1
+L 0x71E6 apunta_golpes_2  En la del 2
+L 0x71E9 apunta_golpes_fin  En el green, hasta que acaben los dos
+C 0x71EE en el campo, sigue quien llamo
+C 0x71F6 falta el otro
+L 0x71FF agujero_grande  El agujero del green: ocho puntos por cada uno de los que lo separan del centro
+C 0x7206 a la derecha
+C 0x720A por ocho, hacia la izquierda
+L 0x7214 agujero_derecha  Por ocho
+L 0x721A agujero_columna  Desde la columna 0x70
+C 0x7226 por debajo
+C 0x722A por ocho, hacia arriba
+L 0x7234 agujero_abajo  Por ocho
+L 0x723A agujero_fila  Desde la fila 0x6A
+C 0x7242 cuatro filas menos
+C 0x7249 su dibujo
+C 0x7250 el centro, para rozarlo
+C 0x7257 menos nueve: asi se compara con la fila de la bola
+C 0x725A seis filas
+L 0x725C agujero_linea  Dos caracteres
+L 0x725F agujero_byte  Un byte y su color
+C 0x7269 los colores, 0x2000 por debajo
+C 0x726F negro y verde medio
+C 0x727B el siguiente
+C 0x7281 vuelve a la izquierda
+C 0x7285 una fila mas
+L 0x7296 limpia_green  Vacia de golpe los caracteres del centro del green, para que el relleno tarde menos
+C 0x7296 fila 64, columna 88
+C 0x72A4 14 filas de caracteres
+L 0x72A6 limpia_fila  Una
+C 0x72A7 cuantos bytes
+L 0x72AE limpia_byte  A cero
+C 0x72B4 lo que hay hasta la fila siguiente
+B 0x72D9 ===== RESULTADOS =====
+L 0x72D9 mensaje_resultado  El mensaje segun los golpes y el par (en B)
+C 0x72DD un solo golpe
+C 0x72E1 HOLE IN ONE
+L 0x72E6 resultado_cuenta  Golpes menos par, mas 4: 1 es ALBATROSS y 4 es PAR
+C 0x72EA menos que eso no hay
+C 0x72ED 17 bytes antes del primero
+C 0x72F2 hasta TRIPLE BOGEY
+C 0x72F4 y de ahi en adelante, FIGHT
+L 0x72F6 resultado_busca  17 letras por mensaje
+L 0x72FA resultado_suma  El suyo
+L 0x72FD mensaje_parpadea  Sale tres veces
+L 0x72FF parpadea_una  Puesto y quitado
+C 0x7304 medio segundo
+C 0x730C medio segundo
+C 0x7315 la tercera se queda
+L 0x731D resultado_nada  Sin mensaje
+L 0x731E resultado_match  En match play: el mensaje, y el hoyo para el que haga menos
+C 0x7324 lo ha perdido sin acabar
+C 0x732A el mensaje
+L 0x732D resultado_match_gana  Cuando acaban los dos
+C 0x7335 falta uno
+C 0x733E empate
+C 0x7340 el que tira ha hecho menos
+C 0x7342 un hoyo mas para el otro
+L 0x7348 resultado_match_suma  Un hoyo mas para el que tira
+L 0x734C resultado_match_fin  Ya
+L 0x734D pinta_ventaja  La ventaja en el panel, contada desde el 1
+C 0x7350 el jugador 2
+L 0x7358 ventaja_2  Se cambian los datos y se vuelven a cambiar
+L 0x7362 ventaja  La cifra en el lado del que gana, o EVEN
+C 0x7365 los resultados, en blanco
+C 0x7374 iguales
+C 0x7376 gana el 1
+C 0x7378 el lado del 2
+C 0x737B en positivo
+L 0x737F ventaja_1  El lado del 1
+L 0x7382 ventaja_pinta  La cifra
+C 0x7388 diez
+L 0x738E ventaja_even  EVEN
+L 0x739C ventaja_diez  Un 10 con dos cifras
+C 0x73A1 el 1 delante
+L 0x73A6 resultado  Suma los golpes sobre el par y los pinta; en match play, el hoyo
+C 0x73AD no se ha pasado
+C 0x73B2 OVER TIMES
+L 0x73B5 resultado_modo  Match play aparte
+C 0x73C8 el resultado mas los golpes de este hoyo
+C 0x73C9 menos el par
+C 0x73CD el mensaje
+C 0x73D3 en la mitad del que tira
+C 0x73E0 en el par justo
+C 0x73E2 por debajo
+C 0x73E5 el "+"
+L 0x73E9 resultado_menos  El "-"
+C 0x73EC en positivo
+L 0x73EF resultado_cifras  Las cifras, de derecha a izquierda
+C 0x73F0 aqui se guardan
+L 0x73F6 resultado_cifra  Entre diez
+C 0x73FF quedan mas
+C 0x7401 0xFF: el final
+C 0x7404 la casilla de las unidades
+C 0x740E cinco casillas
+L 0x7410 resultado_pinta  Una cifra
+C 0x7413 no hay mas
+L 0x741C resultado_signo  El signo delante
+L 0x741D resultado_relleno  Y espacios hasta el principio
+L 0x7426 resultado_even  EVEN
+C 0x742F cuatro letras
+L 0x7431 resultado_even_letra  Una
+L 0x74C7 pinta_golpes  Los golpes de este hoyo en el panel
+C 0x74CD entre diez
+C 0x74D2 las decenas
+C 0x74D6 en la mitad del que tira
+C 0x74D9 las unidades
+C 0x74DE hay decenas
+C 0x74E0 un espacio
+L 0x74E2 golpes_decenas  Delante
+L 0x74E7 mitad_del_que_tira  Con dos jugadores y tirando el 2, HL cinco mas alla
+C 0x74EB dos jugadores, y tira el 2
+C 0x74F1 cinco casillas
+L 0x74F5 mitad_fin  HL queda listo
+L 0x7508 demasiados_golpes  Se queda en los permitidos y sale OVER TIMES
+B 0x7512 ===== LAS CUESTAS =====
+L 0x7512 borra_cuestas  El mapa de cuestas, vacio
+C 0x7515 32 columnas por 24 filas
+C 0x751C a cero
+L 0x7520 marca_cuesta  La cuesta en el mapa: cuatro casillas, seis, seis y cuatro
+C 0x7523 la fila entre ocho
+C 0x752C el mapa
+C 0x752F 32 casillas por fila
+L 0x7532 marca_fila  Su fila
+C 0x7538 la columna entre ocho
+C 0x7544 cuatro casillas
+C 0x754C la fila siguiente, una casilla antes
+C 0x7550 seis
+C 0x7557 otras seis
+C 0x755E y cuatro
+L 0x7564 marca_casillas  B casillas con el tipo de la cuesta
+L 0x7569 pinta_cuestas  Las cuestas de este hoyo: al mapa y a la pantalla
+L 0x7570 cuesta  Una
+C 0x7573 el final
+C 0x7577 salta el 0xFF y el 0xFE
+C 0x7579 queda en el hoyo siguiente
+L 0x7580 cuesta_dibujo  Su flecha
+C 0x7583 ocho bytes cada una, desde 0x7622
+L 0x7587 cuesta_busca  La suya
+C 0x7591 la fila: los cuatro bits bajos
+C 0x7593 desde la fila 8 de caracteres
+C 0x7595 por ocho
+C 0x759F la columna: los cuatro altos
+C 0x75A9 desde la columna 5
+C 0x75AB por ocho
+C 0x75B6 al mapa
+C 0x75B9 dos bytes por cuesta
+C 0x75BD la primera y la cuarta fila
+L 0x75BF cuesta_filas_4  Cuatro flechas
+C 0x75C3 cuatro
+L 0x75C5 cuesta_flecha_4  Una
+C 0x75C8 ocho bytes
+L 0x75CA cuesta_byte_4  Uno
+C 0x75D8 tres filas mas abajo
+C 0x75DF la segunda fila
+C 0x75E4 una casilla antes
+C 0x75E7 la segunda y la tercera
+L 0x75E9 cuesta_filas_6  Seis flechas
+C 0x75ED seis
+L 0x75EF cuesta_flecha_6  Una
+C 0x75F2 ocho bytes
+L 0x75F4 cuesta_byte_6  Uno
+C 0x7602 la fila de abajo
+C 0x7608 otra cuesta
+L 0x760B cuesta_pinta_byte  Un byte de la flecha y su color
+C 0x7613 verde oscuro sobre verde medio
+C 0x7615 los colores, 0x2000 por debajo
+L 0x7642 pisa_cuesta  Si la bola pisa una cuesta, cada 12 pasos tira de ella
+C 0x7645 el centro de la bola
+C 0x7647 su fila entre ocho
+C 0x7653 32 casillas por fila
+L 0x7656 pisa_fila  La suya
+C 0x765C su columna entre ocho
+C 0x766A la casilla del mapa
+C 0x766C no hay cuesta
+C 0x7671 aun no toca
+C 0x7672 el tipo
+C 0x7673 1 da la direccion 1, 2 la 20, 3 la 39 y 4 la 58
+L 0x7675 pisa_direccion  Un cuarto de vuelta por tipo
+C 0x7679 hace de direccion del viento
+C 0x767C sin efecto
+C 0x7685 y con el W1, para que el viento actue
+C 0x768A tira de la bola como el viento, con mas fuerza cuanto mas despacio va
+L 0x7693 roza_agujero  La bola ha rozado el agujero y ha salido: gira 9 direcciones alrededor de el
+C 0x7697 por donde lo ha pasado
+C 0x76A0 por la izquierda
+C 0x76A2 por la derecha
+L 0x76A3 roza_filas  Por arriba o por abajo
+C 0x76AA por arriba
+C 0x76AC por abajo
+L 0x76AE roza_vuelta  Por la izquierda, el 1 y el 76 se cambian
+C 0x76B0 por la derecha
+C 0x76B7 no es la 1
+C 0x76B9 la 76
+L 0x76BD roza_vuelta_76  La 76
+C 0x76C1 la 1
+L 0x76C3 roza_cambia  Se cambia
+L 0x76C6 roza_corte  Desde que direccion gira hacia un lado o hacia el otro
+L 0x76CA roza_corte_busca  El suyo
+C 0x76D1 desde ahi, hacia los numeros altos
+C 0x76D3 nueve menos
+C 0x76D7 se pasa: mas 75
+L 0x76DB roza_cero  El 0 no existe
+L 0x76DF roza_mas  Nueve mas
+C 0x76E5 menos 75
+L 0x76E7 roza_guarda  La direccion nueva
+C 0x76EE ya ha saltado
+C 0x76F0 un paso atras
+L 0x7704 roza_pasos  Los pasos otra vez
+B 0x7C4E ===== LA TARJETA =====
+L 0x7C4E pone_cartel  Un cartel de nueve letras en la fila del titulo
+C 0x7C51 nueve letras
+L 0x7C80 tarjeta  La tarjeta, tras los hoyos 9 y 18: golpes de cada hoyo, sumas, el mejor resultado y un cartel que baja
+C 0x7C83 sin sprites
+C 0x7C86 el campo, en blanco
+C 0x7C97 las letras del primer tercio
+C 0x7C9A pasan por la RAM
+C 0x7CA6 al segundo tercio
+C 0x7CB2 y al tercero
+C 0x7CBB sus colores
+C 0x7CBE los dos tercios
+C 0x7CC1 verde claro sobre negro
+C 0x7CC6 las cifras y las letras que van en otro color
+C 0x7CCC blanco sobre negro
+C 0x7CD1 las rojas
+C 0x7CD7 rojo sobre negro
+C 0x7CDC y en el tercer tercio
+C 0x7CF2 "Hole" y "Par", con sus letras
+C 0x7CFB al caracter 0xF0 del primer tercio
+C 0x7D04 verde claro
+C 0x7D09 la cabecera, a la izquierda
+C 0x7D13 y a la derecha
+C 0x7D1D los hoyos
+C 0x7D20 sus datos
+C 0x7D24 los golpes
+C 0x7D28 18 hoyos
+L 0x7D2E tarjeta_hoyo  Un hoyo: numero, metros, par y los golpes de cada uno
+C 0x7D31 su numero
+C 0x7D34 una cifra
+C 0x7D3A el 1
+L 0x7D41 tarjeta_unidades  La otra cifra
+C 0x7D44 el par, para luego
+C 0x7D4A las tres cifras de los metros
+L 0x7D4C tarjeta_metros  Una cifra
+C 0x7D59 el par
+C 0x7D60 y a la suma
+C 0x7D65 los golpes
+C 0x7D68 la fila siguiente
+C 0x7D6C salta los datos hasta el hoyo siguiente
+C 0x7D71 tras el noveno
+C 0x7D75 arriba otra vez, a la columna de la derecha
+C 0x7D7E OUT, la suma de los nueve primeros
+C 0x7D92 a cero para los otros nueve
+L 0x7D98 tarjeta_sigue  Otro hoyo
+C 0x7D9A IN, la suma de los nueve ultimos
+C 0x7DA7 TOTAL
+C 0x7DB1 el par del campo, 72, puesto a mano
+C 0x7DB8 BEST SCORE
+C 0x7DC2 los golpes del 1 en los nueve primeros
+C 0x7DD0 los del 2
+C 0x7DDE los del 1 en los nueve ultimos
+C 0x7DEC los del 2
+C 0x7DFA el total del 1
+C 0x7E0B y el del 2
+C 0x7E1C el panel se guarda en la RAM
+C 0x7E28 y debajo, seis filas de espacios
+C 0x7E35 las dos primeras filas del panel, 1P y 2P y SCORE, al final de lo que sube
+C 0x7E41 la de los rotulos
+C 0x7E4D PUSH SPACE KEY
+C 0x7E58 HALF TIME
+C 0x7E61 no es el final
+C 0x7E65 GAME OVER
+C 0x7E72 no mejora
+C 0x7E74 mejor resultado
+L 0x7E77 tarjeta_mejor_2  Y el del 2
+C 0x7E7B no hay segundo
+C 0x7E80 mejor resultado
+L 0x7E83 tarjeta_empate  Empate
+C 0x7E8A no
+C 0x7E8C PLAY OFF
+L 0x7E92 tarjeta_pinta  El mejor, y se enciende
+C 0x7E9E siete pasos
+L 0x7EA3 tarjeta_baja  El panel sube una fila cada vez y deja paso al cartel
+C 0x7EAE un tercio de segundo
+C 0x7EB5 la fila siguiente
+C 0x7EBB con cualquiera de los dos mandos
+L 0x7EBF tarjeta_espera  Hasta que se pulse
+C 0x7ECB el panel otra vez
+L 0x7EDF tarjeta_suma  Dos cifras: la suma de 0xE07B
+C 0x7EE8 entre diez
+C 0x7EEF las unidades
+C 0x7EF3 y las decenas
+L 0x7EF8 tarjeta_dos_cifras  A en dos o tres cifras, o un "-" si es 0
+C 0x7EF9 nadie ha jugado
+C 0x7EFF entre diez
+C 0x7F04 las decenas
+C 0x7F06 las unidades
+C 0x7F0C no hay decenas
+C 0x7F10 menos de cien
+C 0x7F12 de 100 en adelante
+C 0x7F18 un 1 delante
+L 0x7F1A tarjeta_decenas  Las decenas
+L 0x7F1E tarjeta_golpes  Los golpes de los dos en un hoyo
+C 0x7F26 los del 2, 18 bytes mas alla
+L 0x7F2F tarjeta_un_golpe  Uno; 0xFF es que no se ha jugado
+L 0x7F34 tarjeta_guion  Un "-"
+L 0x7F3A tarjeta_golpes_10  De 10 en adelante, un 1 delante
+C 0x7F3C una sola cifra
+C 0x7F45 las unidades
+L 0x7F47 tarjeta_golpes_unidad  Y la otra cifra
+L 0x7F4C salta_hoyo  IX al hoyo siguiente: dos 0xFE mas alla
+L 0x7F4E salta_hoyo_byte  Un byte
+C 0x7F53 un final
+C 0x7F57 el del campo y el del green
+L 0x7FCA suma_golpes  La suma de B casillas de la tarjeta; las 0xFF no cuentan
+L 0x7FCB suma_casilla  Una
+C 0x7FCD sin jugar
+C 0x7FD2 a la suma
+L 0x7FD4 suma_sigue  La siguiente
+L 0x7FD9 tarjeta_letra  El caracter A en la casilla HL, en el color de su columna
+C 0x7FDA la columna, modulo 16
+C 0x7FDD las ocho primeras, tal cual
+C 0x7FE1 de la 9 a la 11: el jugador 1, en blanco
+C 0x7FE6 de la 12 en adelante: el jugador 2, en rojo
+L 0x7FEA letra_blanca  Las blancas, 48 caracteres mas alla
+L 0x7FEF letra_verde  Las verdes
+L 0x7FF0 letra_pinta  A la pantalla
+C 0x404D 0xE000: azar 1 (n = 5n + 1)
+C 0x4053 0xE001: azar 2
+C 0x405F 0xE099: el mejor resultado de 18 hoyos; empieza en 72
+C 0x4065 0xEE00: los atributos de los sprites en RAM: 0 la bola
+C 0x40BC 0xEE00: los atributos de los sprites en RAM: 0 la bola
+C 0x416E 0xE0A9: 0 en los menus: valen los dos mandos a la vez
+C 0x4171 0xE0B3: 1 si se arranco con SELECT: se guarda el ultimo palo
+C 0x417D 0xE0B3: 1 si se arranco con SELECT: se guarda el ultimo palo
+C 0x4186 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x420A 0xE0A1: lo elegido en el menu; luego, los bits fijos del estado
+C 0x421B 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x4221 0xE007: direccion pedida: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, impares en diagonal, 8 ninguna
+C 0x423B 0xE0A1: lo elegido en el menu; luego, los bits fijos del estado
+C 0x4246 0xE0A1: lo elegido en el menu; luego, los bits fijos del estado
+C 0x4255 0xE0A9: 0 en los menus: valen los dos mandos a la vez
+C 0x42C0 0xE600: los pasos del golpe en columnas
+C 0x42CF 0xE600: los pasos del golpe en columnas
+C 0x42D8 0xE600: los pasos del golpe en columnas
+C 0x42FC 0xE600: los pasos del golpe en columnas
+C 0x4305 0xE600: los pasos del golpe en columnas
+C 0x4314 0xE600: los pasos del golpe en columnas
+C 0x431D 0xE600: los pasos del golpe en columnas
+C 0x4372 0xE0A1: lo elegido en el menu; luego, los bits fijos del estado
+C 0x4397 0xE0A1: lo elegido en el menu; luego, los bits fijos del estado
+C 0x43B8 0xE02F: el color del dibujo que se esta pintando
+C 0x43C8 0xE02F: el color del dibujo que se esta pintando
+C 0x4406 0xE02F: el color del dibujo que se esta pintando
+C 0x441B 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4436 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4457 0xE02F: el color del dibujo que se esta pintando
+C 0x4493 0xE02F: el color del dibujo que se esta pintando
+C 0x44D9 0xE053: puntero a los datos del hoyo en RAM (0xF006)
+C 0x44DE 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x44E8 0xE02F: el color del dibujo que se esta pintando
+C 0x44F4 0xE02F: el color del dibujo que se esta pintando
+C 0x4553 0xE02F: el color del dibujo que se esta pintando
+C 0x4559 0xE02F: el color del dibujo que se esta pintando
+C 0x4564 0xE02F: el color del dibujo que se esta pintando
+C 0x456A 0xE02F: el color del dibujo que se esta pintando
+C 0x4573 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x45E7 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x45F2 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x45F5 0xE057: columna de la bola
+C 0x461D 0xE057: columna de la bola
+C 0x4620 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x463D 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x465B 0xE004: donde cae ese punto en los patrones de la VRAM
+C 0x4661 0xE006: el bit dentro del byte: columna y 7
+C 0x4671 0xE004: donde cae ese punto en los patrones de la VRAM
+C 0x467C 0xE006: el bit dentro del byte: columna y 7
+C 0x4688 0xE004: donde cae ese punto en los patrones de la VRAM
+C 0x46A6 0xE019: 1 si la linea es una diagonal justa
+C 0x46B7 0xE012: el otro extremo de la linea (fila y columna)
+C 0x46BF 0xE01A: columnas de la linea
+C 0x46C6 0xE01B: filas de la linea
+C 0x46CF 0xE01B: filas de la linea
+C 0x46D4 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x46D7 0xE01A: columnas de la linea
+C 0x46DA 0xE01B: filas de la linea
+C 0x46E2 0xE019: 1 si la linea es una diagonal justa
+C 0x46E9 0xE017: 1 si la linea va mas en columnas que en filas
+C 0x46EF 0xE015: coordenada que avanza a fracciones, parte alta
+C 0x46FE 0xE018: lo que se suma en cada paso, en 256avos
+C 0x4708 0xE018: lo que se suma en cada paso, en 256avos
+C 0x470E 0xE017: 1 si la linea va mas en columnas que en filas
+C 0x4714 0xE015: coordenada que avanza a fracciones, parte alta
+C 0x4723 0xE018: lo que se suma en cada paso, en 256avos
+C 0x4726 0xE01B: filas de la linea
+C 0x472D 0xE018: lo que se suma en cada paso, en 256avos
+C 0x4737 0xE014: coordenada que avanza a fracciones, parte baja
+C 0x473A 0xE012: el otro extremo de la linea (fila y columna)
+C 0x473D 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4748 0xE017: 1 si la linea va mas en columnas que en filas
+C 0x474E 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4751 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x4755 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4758 0xE014: coordenada que avanza a fracciones, parte baja
+C 0x475B 0xE018: lo que se suma en cada paso, en 256avos
+C 0x4760 0xE014: coordenada que avanza a fracciones, parte baja
+C 0x4764 0xE003: columna del punto
+C 0x4769 0xE003: columna del punto
+C 0x476D 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x4770 0xE014: coordenada que avanza a fracciones, parte baja
+C 0x4773 0xE018: lo que se suma en cada paso, en 256avos
+C 0x4781 0xE014: coordenada que avanza a fracciones, parte baja
+C 0x4785 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x478D 0xE010: un extremo de la linea (fila y columna)
+C 0x4790 0xE012: el otro extremo de la linea (fila y columna)
+C 0x47B1 0xE000: azar 1 (n = 5n + 1)
+C 0x47C8 0xE000: azar 1 (n = 5n + 1)
+C 0x485E 0xE010: un extremo de la linea (fila y columna)
+C 0x4879 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x49D5 0xE01F: contador: los puntos del contorno, o los pasos hasta el siguiente frenazo en el green
+C 0x49E2 0xE046: punto 2 del trozo (fila, columna)
+C 0x49EB 0xE042: punto 1 del trozo de contorno (fila, columna)
+C 0x49F4 0xE044: punto 3 del trozo (fila, columna)
+C 0x4A06 0xE044: punto 3 del trozo (fila, columna)
+C 0x4A09 0xE047: columna del punto 2
+C 0x4A0E 0xE043: columna del punto 1
+C 0x4A1B 0xE043: columna del punto 1
+C 0x4A1F 0xE049: columna del punto medio entre el 1 y el 2
+C 0x4A22 0xE046: punto 2 del trozo (fila, columna)
+C 0x4A27 0xE042: punto 1 del trozo de contorno (fila, columna)
+C 0x4A34 0xE042: punto 1 del trozo de contorno (fila, columna)
+C 0x4A38 0xE048: fila del punto medio entre el 1 y el 2
+C 0x4A3B 0xE045: columna del punto 3
+C 0x4A40 0xE047: columna del punto 2
+C 0x4A4D 0xE047: columna del punto 2
+C 0x4A51 0xE04B: columna del punto medio entre el 2 y el 3
+C 0x4A54 0xE044: punto 3 del trozo (fila, columna)
+C 0x4A59 0xE046: punto 2 del trozo (fila, columna)
+C 0x4A66 0xE046: punto 2 del trozo (fila, columna)
+C 0x4A6A 0xE04A: fila del punto medio entre el 2 y el 3
+C 0x4A72 0xE049: columna del punto medio entre el 1 y el 2
+C 0x4A78 0xE047: columna del punto 2
+C 0x4A84 0xE03A: segunda diferencia de la curva en columnas
+C 0x4A87 0xE04A: fila del punto medio entre el 2 y el 3
+C 0x4A8C 0xE048: fila del punto medio entre el 1 y el 2
+C 0x4A92 0xE046: punto 2 del trozo (fila, columna)
+C 0x4A9E 0xE03E: segunda diferencia de la curva en filas
+C 0x4AA1 0xE047: columna del punto 2
+C 0x4AA7 0xE049: columna del punto medio entre el 1 y el 2
+C 0x4AB3 0xE03C: primera diferencia de la curva en columnas
+C 0x4AB6 0xE046: punto 2 del trozo (fila, columna)
+C 0x4ABC 0xE048: fila del punto medio entre el 1 y el 2
+C 0x4AC8 0xE040: primera diferencia de la curva en filas
+C 0x4ACE 0xE037: columna de la curva
+C 0x4AD1 0xE048: fila del punto medio entre el 1 y el 2
+C 0x4AD4 0xE039: fila de la curva
+C 0x4AD8 0xE036: fila o columna de la curva, en 256avos
+C 0x4ADB 0xE038: fila de la curva, en 256avos
+C 0x4AE4 0xE013: columna del otro extremo
+C 0x4AE7 0xE039: fila de la curva
+C 0x4AEA 0xE012: el otro extremo de la linea (fila y columna)
+C 0x4AF5 0xE036: fila o columna de la curva, en 256avos
+C 0x4AF8 0xE03A: segunda diferencia de la curva en columnas
+C 0x4AFF 0xE03C: primera diferencia de la curva en columnas
+C 0x4B04 0xE036: fila o columna de la curva, en 256avos
+C 0x4B08 0xE038: fila de la curva, en 256avos
+C 0x4B0B 0xE03E: segunda diferencia de la curva en filas
+C 0x4B12 0xE040: primera diferencia de la curva en filas
+C 0x4B17 0xE038: fila de la curva, en 256avos
+C 0x4B1D 0xE011: columna de ese extremo
+C 0x4B20 0xE039: fila de la curva
+C 0x4B23 0xE010: un extremo de la linea (fila y columna)
+C 0x4B49 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4B70 0xE096: el color de fuera del campo: 0xB1 en los hoyos 1 a 9, 0xB5 en los demas
+C 0x4B76 0xE003: columna del punto
+C 0x4B89 0xE003: columna del punto
+C 0x4B92 0xE003: columna del punto
+C 0x4B9B 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4BB5 0xE003: columna del punto
+C 0x4BBE 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4BCE 0xE04E: la ultima columna apuntada del contorno del campo
+C 0x4BD1 0xE003: columna del punto
+C 0x4BE9 0xE003: columna del punto
+C 0x4BF2 0xE003: columna del punto
+C 0x4BFE 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4C16 0xE003: columna del punto
+C 0x4C1F 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4C27 0xE04D: la ultima fila apuntada del contorno del campo
+C 0x4C2F 0xE04E: la ultima columna apuntada del contorno del campo
+C 0x4C32 0xE003: columna del punto
+C 0x4C52 0xE700: los pasos del golpe en filas
+C 0x4C5D 0xE700: los pasos del golpe en filas
+C 0x4C6C 0xE01F: contador: los puntos del contorno, o los pasos hasta el siguiente frenazo en el green
+C 0x4C73 0xE700: los pasos del golpe en filas
+C 0x4C87 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4C96 0xE003: columna del punto
+C 0x4CA0 0xE003: columna del punto
+C 0x4CA5 0xE003: columna del punto
+C 0x4CAF 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4CBB 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4CCA 0xE003: columna del punto
+C 0x4CD4 0xE003: columna del punto
+C 0x4CD9 0xE003: columna del punto
+C 0x4CE3 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4CF9 0xE096: el color de fuera del campo: 0xB1 en los hoyos 1 a 9, 0xB5 en los demas
+C 0x4D22 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x4D27 0xE007: direccion pedida: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, impares en diagonal, 8 ninguna
+C 0x4D33 0xE09A: lo que espera un mando mantenido antes de repetir
+C 0x4D3B 0xE09A: lo que espera un mando mantenido antes de repetir
+C 0x4D41 0xE09A: lo que espera un mando mantenido antes de repetir
+C 0x4D4B 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x4D51 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4D61 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4D65 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4D7E 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4D93 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x4D99 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4D9C 0xE003: columna del punto
+C 0x4DA7 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4DB4 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4DB8 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4DD1 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4DE6 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x4DEA 0xE003: columna del punto
+C 0x4DF9 0xEA00: mapa de cuestas del green, 32 por fila
+C 0x4E02 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x4E0F 0xE081: numero del hoyo, 1 a 18
+C 0x4E1C 0xE096: el color de fuera del campo: 0xB1 en los hoyos 1 a 9, 0xB5 en los demas
+C 0x568E 0xE009: el mando leido del PSG
+C 0x5696 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x56A4 0xE0A9: 0 en los menus: valen los dos mandos a la vez
+C 0x56BF 0xE00A: fila 5 del teclado (Z y X)
+C 0x56C7 0xE00B: fila 8 del teclado (cursores y espacio)
+C 0x56E6 0xE007: direccion pedida: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, impares en diagonal, 8 ninguna
+C 0x56ED 0xE00B: fila 8 del teclado (cursores y espacio)
+C 0x56F9 0xE009: el mando leido del PSG
+C 0x5705 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x570D 0xE0AD: parpadeo del rotulo del jugador: bit 0 encendido, bit 1 borrado
+C 0x5714 0xE0AE: cuenta del parpadeo
+C 0x5719 0xE0AE: cuenta del parpadeo
+C 0x5725 0xE0AE: cuenta del parpadeo
+C 0x578A 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x579D 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x57A4 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x57A7 0xE072: la bola antes del golpe (fila, columna), por si hay que volver
+C 0x57AA 0xE05F: la fuerza elegida: 0 a 120 (mientras se elige, la fila de la barra)
+C 0x57B3 0xE05F: la fuerza elegida: 0 a 120 (mientras se elige, la fila de la barra)
+C 0x57B6 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x57BF 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x57E2 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x57E5 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x57F1 0xE05F: la fuerza elegida: 0 a 120 (mientras se elige, la fila de la barra)
+C 0x5801 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x580E 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x581C 0xE067: los pasos del golpe
+C 0x5828 0xE067: los pasos del golpe
+C 0x582B 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x583D 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x586D 0xE067: los pasos del golpe
+C 0x587A 0xE067: los pasos del golpe
+C 0x5889 0xE067: los pasos del golpe
+C 0x589C 0xE095: pasos que rueda la bola al final
+C 0x589F 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x58B3 0xE095: pasos que rueda la bola al final
+C 0x58C3 0xE095: pasos que rueda la bola al final
+C 0x58C7 0xE067: los pasos del golpe
+C 0x58CD 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x58D6 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x58E3 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x58EC 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x58F0 0xE08D: 1 si la bola ya ha rebotado en un arbol
+C 0x58FE 0xE067: los pasos del golpe
+C 0x5910 0xE057: columna de la bola
+C 0x591A 0xE057: columna de la bola
+C 0x591D 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5927 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5935 0xE057: columna de la bola
+C 0x593B 0xE057: columna de la bola
+C 0x593E 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5944 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5954 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x595B 0xE067: los pasos del golpe
+C 0x596E 0xE06C: columna del hoyo
+C 0x5971 0xE057: columna de la bola
+C 0x5978 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5992 0xE08C: pasos que faltan para la mitad del vuelo, donde actuan el viento y el efecto
+C 0x59A0 0xE057: columna de la bola
+C 0x59AA 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x59C0 0xE02D: los ocho puntos que rodean a la bola, un bit cada uno
+C 0x59CF 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x59E0 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x59E4 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x59E8 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x59EE 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5A04 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5A0A 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5A19 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5A2D 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x5A33 0xE05F: la fuerza elegida: 0 a 120 (mientras se elige, la fila de la barra)
+C 0x5A44 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x5A48 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x5A61 0xEE0E: dibujo de la sombra
+C 0x5A66 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x5A6C 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x5A95 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x5A9B 0xE071: golpes de este hoyo del jugador que tira
+C 0x5A9F 0xE071: golpes de este hoyo del jugador que tira
+C 0x5AA3 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x5AAB 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x5AC1 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x5ACC 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5AD4 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5AD9 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x5AE3 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5AE7 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x5AF1 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x5AF4 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5AFE 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5B06 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5B1C 0xE600: los pasos del golpe en columnas
+C 0x5B20 0xE700: los pasos del golpe en filas
+C 0x5B24 0xE057: columna de la bola
+C 0x5B2A 0xE057: columna de la bola
+C 0x5B2D 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5B33 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5B3A 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x5B4B 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x5B4F 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5B6A 0xE071: golpes de este hoyo del jugador que tira
+C 0x5B70 0xE072: la bola antes del golpe (fila, columna), por si hay que volver
+C 0x5B76 0xEE0C: sprite 3: la sombra
+C 0x5B79 0xE0B2: donde estaba la bola antes del golpe
+C 0x5B7C 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5B87 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5B8C 0xE07A: la salida mas corta del bunker, en pasos
+C 0x5BA0 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5BAF 0xE07A: la salida mas corta del bunker, en pasos
+C 0x5BB6 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5BB9 0xE078: direccion con la salida mas corta del bunker (no se vuelve a leer)
+C 0x5BBD 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5BC1 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5BC9 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5BCC 0xE07A: la salida mas corta del bunker, en pasos
+C 0x5BE2 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5C01 0xE057: columna de la bola
+C 0x5C04 0xE063: -1, 0 o 1: hacia donde va en columnas
+C 0x5C08 0xE057: columna de la bola
+C 0x5C0B 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5C0E 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x5C12 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5C1F 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5C52 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x5C60 0xE800: las alturas de cada paso (0xFF quieta, 0xFE hacia atras)
+C 0x5C80 0xE05B: cuadrante de la direccion, 1 a 4
+C 0x5C8C 0xE063: -1, 0 o 1: hacia donde va en columnas
+C 0x5C91 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x5C94 0xE05C: angulo dentro del cuadrante, 1 a 19 (1 horizontal, 19 vertical)
+C 0x5C9C 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x5CA4 0xE063: -1, 0 o 1: hacia donde va en columnas
+C 0x5CB0 0xE05C: angulo dentro del cuadrante, 1 a 19 (1 horizontal, 19 vertical)
+C 0x5CBF 0xE065: principio de la muestra de pasos de este angulo
+C 0x5CD4 0xE05C: angulo dentro del cuadrante, 1 a 19 (1 horizontal, 19 vertical)
+C 0x5CDB 0xE063: -1, 0 o 1: hacia donde va en columnas
+C 0x5CE5 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x5D0A 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x5D14 0xE063: -1, 0 o 1: hacia donde va en columnas
+C 0x5D20 0xE065: principio de la muestra de pasos de este angulo
+C 0x5D60 0xE067: los pasos del golpe
+C 0x5D6E 0xE800: las alturas de cada paso (0xFF quieta, 0xFE hacia atras)
+C 0x5D81 0xE068: paso dentro del arco
+C 0x5D85 0xE069: radio del arco
+C 0x5D88 0xE067: los pasos del golpe
+C 0x5D8D 0xE08C: pasos que faltan para la mitad del vuelo, donde actuan el viento y el efecto
+C 0x5D90 0xE068: paso dentro del arco
+C 0x5D94 0xE068: paso dentro del arco
+C 0x5DAB 0xE067: los pasos del golpe
+C 0x5DC1 0xE068: paso dentro del arco
+C 0x5DCA 0xE069: radio del arco
+C 0x5E4D 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5E50 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x5E55 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x5E58 0xE057: columna de la bola
+C 0x5E5D 0xE003: columna del punto
+C 0x5E71 0xE006: el bit dentro del byte: columna y 7
+C 0x5E9D 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x5EA9 0xE08D: 1 si la bola ya ha rebotado en un arbol
+C 0x5EC7 0xE063: -1, 0 o 1: hacia donde va en columnas
+C 0x5ED3 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x5EDC 0xE08D: 1 si la bola ya ha rebotado en un arbol
+C 0x5F20 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x5F2C 0xE08D: 1 si la bola ya ha rebotado en un arbol
+C 0x5F38 0xE08E: 0x4C si el viento la empuja hacia los numeros bajos
+C 0x5F3B 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5F3E 0xE08F: direccion del viento, 1 a 76; en el green, la de la cuesta
+C 0x5F4E 0xE08E: 0x4C si el viento la empuja hacia los numeros bajos
+C 0x5F5B 0xE062: la velocidad del viento; en el green, los pasos que lleva frenando la bola
+C 0x5F74 0xE08E: 0x4C si el viento la empuja hacia los numeros bajos
+C 0x5F7A 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5F86 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5F92 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5FA6 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x5FC1 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5FCB 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x5FED 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x6003 0xE004: donde cae ese punto en los patrones de la VRAM
+C 0x600A 0xE006: el bit dentro del byte: columna y 7
+C 0x6014 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6021 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6026 0xE003: columna del punto
+C 0x602C 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x603F 0xE02D: los ocho puntos que rodean a la bola, un bit cada uno
+C 0x6043 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6058 0xE033: semillas del relleno que quedan en la pila
+C 0x6061 0xE003: columna del punto
+C 0x6068 0xE003: columna del punto
+C 0x6070 0xE003: columna del punto
+C 0x6075 0xE034: 1 si arriba ya se apunto la semilla de este tramo
+C 0x6078 0xE035: 1 si abajo ya se apunto la semilla de este tramo
+C 0x6081 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6089 0xE034: 1 si arriba ya se apunto la semilla de este tramo
+C 0x608F 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6099 0xE034: 1 si arriba ya se apunto la semilla de este tramo
+C 0x609C 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60A2 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60AB 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60AF 0xE033: semillas del relleno que quedan en la pila
+C 0x60B5 0xE034: 1 si arriba ya se apunto la semilla de este tramo
+C 0x60B8 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60BC 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60C4 0xE035: 1 si abajo ya se apunto la semilla de este tramo
+C 0x60CA 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60CE 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60D7 0xE035: 1 si abajo ya se apunto la semilla de este tramo
+C 0x60DA 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60E0 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60E9 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60ED 0xE033: semillas del relleno que quedan en la pila
+C 0x60F3 0xE035: 1 si abajo ya se apunto la semilla de este tramo
+C 0x60F6 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x60FA 0xE003: columna del punto
+C 0x6106 0xE033: semillas del relleno que quedan en la pila
+C 0x610C 0xE033: semillas del relleno que quedan en la pila
+C 0x6110 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6153 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x616C 0xE0B0: periodo del parpadeo
+C 0x6170 0xE0AE: cuenta del parpadeo
+C 0x6177 0xE0AD: parpadeo del rotulo del jugador: bit 0 encendido, bit 1 borrado
+C 0x6186 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x618C 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6198 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x61A4 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x61AE 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x61B7 0xE0AD: parpadeo del rotulo del jugador: bit 0 encendido, bit 1 borrado
+C 0x61BB 0xE05C: angulo dentro del cuadrante, 1 a 19 (1 horizontal, 19 vertical)
+C 0x61D4 0xE067: los pasos del golpe
+C 0x61E2 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x61FC 0xE07F: puntero a los datos de los hoyos en la ROM
+C 0x6201 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x6204 0xE09D: resultado del otro jugador
+C 0x6207 0xE0A6: 1 en el desempate
+C 0x620A 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x620E 0xE082: el hoyo que toca, 19 al acabar
+C 0x6211 0xE081: numero del hoyo, 1 a 18
+C 0x6214 0xE083: un 1 que no lee nadie
+C 0x6217 0xE901: la tarjeta: 18 hoyos del jugador 1 y, en 0xE913, los del 2
+C 0x621A 0xE097: puntero a la tarjeta: los golpes de cada hoyo (0xE901)
+C 0x621D 0xE901: la tarjeta: 18 hoyos del jugador 1 y, en 0xE913, los del 2
+C 0x623F 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6244 0xE0A1: lo elegido en el menu; luego, los bits fijos del estado
+C 0x6248 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6254 0xEE13: color de la bandera
+C 0x6257 0xEE0F: color de la sombra
+C 0x625A 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x625D 0xE07F: puntero a los datos de los hoyos en la ROM
+C 0x6261 0xE07E: el par del hoyo
+C 0x6274 0xE07F: puntero a los datos de los hoyos en la ROM
+C 0x627A 0xE053: puntero a los datos del hoyo en RAM (0xF006)
+C 0x6282 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6285 0xE09B: la bola del otro jugador (fila, columna)
+C 0x629C 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x629F 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x62A3 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x62A6 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x62AA 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x62AF 0xE07C: centro del green: fila
+C 0x62B2 0xE06C: columna del hoyo
+C 0x62B7 0xE06C: columna del hoyo
+C 0x62BC 0xE07D: centro del green: columna
+C 0x62BF 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x62DE 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x62E5 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x62FF 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6303 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6306 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6310 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x6313 0xEE10: sprite 4: la bandera
+C 0x6318 0xEE12: dibujo de la bandera
+C 0x631D 0xEE13: color de la bandera
+C 0x6324 0xE071: golpes de este hoyo del jugador que tira
+C 0x6327 0xE09E: golpes del otro jugador
+C 0x632A 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x632D 0xE0A0: donde esta la bola del otro
+C 0x6332 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6335 0xE0B4: el ultimo palo del jugador 1
+C 0x6338 0xE0B9: el ultimo palo del jugador 2
+C 0x633E 0xE071: golpes de este hoyo del jugador que tira
+C 0x6345 0xE0A2: los golpes que se permiten: el par mas 7
+C 0x6348 0xE071: golpes de este hoyo del jugador que tira
+C 0x635E 0xE0AE: cuenta del parpadeo
+C 0x6362 0xE0B0: periodo del parpadeo
+C 0x6368 0xE0AD: parpadeo del rotulo del jugador: bit 0 encendido, bit 1 borrado
+C 0x6377 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x637F 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x6385 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6395 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x6398 0xE0B2: donde estaba la bola antes del golpe
+C 0x63A0 0xEE0C: sprite 3: la sombra
+C 0x63A6 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x63AE 0xE057: columna de la bola
+C 0x63B3 0xE07D: centro del green: columna
+C 0x63BF 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x63C4 0xE07C: centro del green: fila
+C 0x63D6 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x63E3 0xE06C: columna del hoyo
+C 0x63E6 0xE057: columna de la bola
+C 0x63F4 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x641E 0xE081: numero del hoyo, 1 a 18
+C 0x6425 0xE082: el hoyo que toca, 19 al acabar
+C 0x6432 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6445 0xE082: el hoyo que toca, 19 al acabar
+C 0x6456 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x645C 0xE082: el hoyo que toca, 19 al acabar
+C 0x6462 0xE0A6: 1 en el desempate
+C 0x6468 0xE082: el hoyo que toca, 19 al acabar
+C 0x646E 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x6471 0xE09D: resultado del otro jugador
+C 0x647A 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x648C 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x648F 0xE09D: resultado del otro jugador
+C 0x6496 0xE082: el hoyo que toca, 19 al acabar
+C 0x64A6 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6504 0xE07F: puntero a los datos de los hoyos en la ROM
+C 0x6509 0xE0A6: 1 en el desempate
+C 0x650E 0xE082: el hoyo que toca, 19 al acabar
+C 0x6511 0xE081: numero del hoyo, 1 a 18
+C 0x6514 0xE0A1: lo elegido en el menu; luego, los bits fijos del estado
+C 0x651A 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x651D 0xE09D: resultado del otro jugador
+C 0x6530 0xE097: puntero a la tarjeta: los golpes de cada hoyo (0xE901)
+C 0x653A 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6561 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6575 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x65CE 0xE0A2: los golpes que se permiten: el par mas 7
+C 0x65D1 0xE071: golpes de este hoyo del jugador que tira
+C 0x65F7 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6608 0xE07F: puntero a los datos de los hoyos en la ROM
+C 0x6611 0xE07F: puntero a los datos de los hoyos en la ROM
+C 0x6617 0xE081: numero del hoyo, 1 a 18
+C 0x668D 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x66FF 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6708 0xE09E: golpes del otro jugador
+C 0x670D 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6713 0xE082: el hoyo que toca, 19 al acabar
+C 0x6717 0xE0A5: la ventaja en match play, sin signo
+C 0x6729 0xE0A9: 0 en los menus: valen los dos mandos a la vez
+C 0x672F 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x675A 0xE0AA: por donde seguir tras la interrupcion
+C 0x677E 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x67A2 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x67A8 0xE007: direccion pedida: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, impares en diagonal, 8 ninguna
+C 0x67B2 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x67BC 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x67C8 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x67D0 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6837 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x683A 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x683D 0xEE00: los atributos de los sprites en RAM: 0 la bola
+C 0x684E 0xE09B: la bola del otro jugador (fila, columna)
+C 0x6869 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x687C 0xEE00: los atributos de los sprites en RAM: 0 la bola
+C 0x68A2 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x68B0 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x68D1 0xE084: por donde cae el hoyo: 1 arriba a la derecha, 2 arriba a la izquierda, 3 y 4 abajo
+C 0x68D5 0xE06C: columna del hoyo
+C 0x68D9 0xE057: columna de la bola
+C 0x68E4 0xE085: columnas que faltan hasta el hoyo
+C 0x68E7 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x68EB 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x68F5 0xE086: filas que faltan hasta el hoyo
+C 0x68FE 0xE085: columnas que faltan hasta el hoyo
+C 0x690B 0xE089: distancia al hoyo en puntos
+C 0x690E 0xE086: filas que faltan hasta el hoyo
+C 0x6914 0xE085: columnas que faltan hasta el hoyo
+C 0x691A 0xE087: filas entre columnas, en 256avos: la pendiente
+C 0x6928 0xE087: filas entre columnas, en 256avos: la pendiente
+C 0x6937 0xE08B: sector: 1 casi horizontal, 2 en diagonal, 3 casi vertical
+C 0x693A 0xE084: por donde cae el hoyo: 1 arriba a la derecha, 2 arriba a la izquierda, 3 y 4 abajo
+C 0x6946 0xE08B: sector: 1 casi horizontal, 2 en diagonal, 3 casi vertical
+C 0x6962 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x6965 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x696B 0xE0B3: 1 si se arranco con SELECT: se guarda el ultimo palo
+C 0x6971 0xE0B4: el ultimo palo del jugador 1
+C 0x6978 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6984 0xE089: distancia al hoyo en puntos
+C 0x6999 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x699C 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x69A4 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x69A7 0xE081: numero del hoyo, 1 a 18
+C 0x69B1 0xE071: golpes de este hoyo del jugador que tira
+C 0x69B8 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x6A75 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x6A8B 0xE05C: angulo dentro del cuadrante, 1 a 19 (1 horizontal, 19 vertical)
+C 0x6A8F 0xE05B: cuadrante de la direccion, 1 a 4
+C 0x6AAC 0xE05B: cuadrante de la direccion, 1 a 4
+C 0x6AB5 0xE012: el otro extremo de la linea (fila y columna)
+C 0x6ABC 0xE05C: angulo dentro del cuadrante, 1 a 19 (1 horizontal, 19 vertical)
+C 0x6AC8 0xE013: columna del otro extremo
+C 0x6AD3 0xE011: columna de ese extremo
+C 0x6ADC 0xE012: el otro extremo de la linea (fila y columna)
+C 0x6AE7 0xE010: un extremo de la linea (fila y columna)
+C 0x6AF0 0xE600: los pasos del golpe en columnas
+C 0x6B18 0xE05B: cuadrante de la direccion, 1 a 4
+C 0x6B7D 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x6B80 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x6B86 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6B99 0xE05B: cuadrante de la direccion, 1 a 4
+C 0x6BB8 0xEE04: sprite 1: la flecha de apuntar
+C 0x6BBB 0xE600: los pasos del golpe en columnas
+C 0x6BCD 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x6BD3 0xE007: direccion pedida: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, impares en diagonal, 8 ninguna
+C 0x6BE0 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x6BED 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x6BFA 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x6C08 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x6C1B 0xE05A: direccion a la que apunta el jugador, 1 a 76
+C 0x6C28 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x6C3C 0xEE04: sprite 1: la flecha de apuntar
+C 0x6C5F 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x6C62 0xE08F: direccion del viento, 1 a 76; en el green, la de la cuesta
+C 0x6C76 0xE05B: cuadrante de la direccion, 1 a 4
+C 0x6C79 0xE061: cuadrante del viento (no se vuelve a leer)
+C 0x6C99 0xEE08: sprite 2: la flecha del viento
+C 0x6C9C 0xE600: los pasos del golpe en columnas
+C 0x6CAB 0xE05C: angulo dentro del cuadrante, 1 a 19 (1 horizontal, 19 vertical)
+C 0x6CAE 0xE060: angulo del viento dentro de su cuadrante (no se vuelve a leer)
+C 0x6CEE 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6D02 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x6D0C 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6D15 0xE004: donde cae ese punto en los patrones de la VRAM
+C 0x6D27 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6D31 0xE0AC: cuantos efectos hay: 6, o 5 con las maderas
+C 0x6D36 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6D44 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6D48 0xE004: donde cae ese punto en los patrones de la VRAM
+C 0x6D59 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6D60 0xE004: donde cae ese punto en los patrones de la VRAM
+C 0x6D79 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x6D8F 0xE0B0: periodo del parpadeo
+C 0x6D96 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6D99 0xE05F: la fuerza elegida: 0 a 120 (mientras se elige, la fila de la barra)
+C 0x6DA0 0xE007: direccion pedida: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, impares en diagonal, 8 ninguna
+C 0x6DA9 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x6DAD 0xE0AC: cuantos efectos hay: 6, o 5 con las maderas
+C 0x6DC0 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x6DC9 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x6DD7 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6DE8 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6DF5 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x6E07 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6E0D 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x6E2B 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6E48 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6E4B 0xE09B: la bola del otro jugador (fila, columna)
+C 0x6E4F 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6E53 0xE09B: la bola del otro jugador (fila, columna)
+C 0x6E5A 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x6E5E 0xE09D: resultado del otro jugador
+C 0x6E62 0xE09D: resultado del otro jugador
+C 0x6E66 0xE071: golpes de este hoyo del jugador que tira
+C 0x6E6A 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x6E71 0xE0A0: donde esta la bola del otro
+C 0x6E74 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x6E78 0xE0A0: donde esta la bola del otro
+C 0x6E7F 0xE0A4: distancia al hoyo del otro
+C 0x6E82 0xE0A3: distancia al hoyo del que tira
+C 0x6E86 0xE0A4: distancia al hoyo del otro
+C 0x6E8D 0xE089: distancia al hoyo en puntos
+C 0x6E90 0xE0A3: distancia al hoyo del que tira
+C 0x6E94 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6E98 0xE09B: la bola del otro jugador (fila, columna)
+C 0x6E9B 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6EA2 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6EA5 0xE089: distancia al hoyo en puntos
+C 0x6EA8 0xE0A4: distancia al hoyo del otro
+C 0x6EAD 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6EDA 0xEE0F: color de la sombra
+C 0x6EE2 0xEE00: los atributos de los sprites en RAM: 0 la bola
+C 0x6EE5 0xEE14: sprite 5: la bola del otro
+C 0x6F03 0xE100: puntos del contorno, copiados a RAM
+C 0x6F0D 0xE01F: contador: los puntos del contorno, o los pasos hasta el siguiente frenazo en el green
+C 0x6F1A 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x6F26 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x6F2D 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x6F4C 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x6F6C 0xE0A2: los golpes que se permiten: el par mas 7
+C 0x6F6F 0xE071: golpes de este hoyo del jugador que tira
+C 0x6F8D 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x6F95 0xE05F: la fuerza elegida: 0 a 120 (mientras se elige, la fila de la barra)
+C 0x6FAB 0xE067: los pasos del golpe
+C 0x6FB4 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x6FB9 0xE092: pasos sobre una cuesta hasta el siguiente tiron
+C 0x6FBC 0xE067: los pasos del golpe
+C 0x6FCE 0xE062: la velocidad del viento; en el green, los pasos que lleva frenando la bola
+C 0x6FD3 0xE01F: contador: los puntos del contorno, o los pasos hasta el siguiente frenazo en el green
+C 0x6FD7 0xE057: columna de la bola
+C 0x6FDE 0xE057: columna de la bola
+C 0x6FE1 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6FE8 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x6FEE 0xE062: la velocidad del viento; en el green, los pasos que lleva frenando la bola
+C 0x6FF3 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x7005 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x7019 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x7024 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x7031 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x703F 0xE01F: contador: los puntos del contorno, o los pasos hasta el siguiente frenazo en el green
+C 0x7047 0xE01F: contador: los puntos del contorno, o los pasos hasta el siguiente frenazo en el green
+C 0x704A 0xE062: la velocidad del viento; en el green, los pasos que lleva frenando la bola
+C 0x7053 0xE062: la velocidad del viento; en el green, los pasos que lleva frenando la bola
+C 0x7064 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x706A 0xE057: columna de la bola
+C 0x70B1 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x70B5 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x70B8 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x70C3 0xE058: dibujo de la bola: el tamano segun la altura
+C 0x70C6 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x70CF 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x70D5 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x70DC 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x70E4 0xE057: columna de la bola
+C 0x70EB 0xE06A: donde esta la bola: 1 bunker, 2 agua, 3 calle, 4 rough, 5 tronco, 6 copa, 7 salida o green, 8 negro
+C 0x70F4 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x70F8 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x7111 0xE071: golpes de este hoyo del jugador que tira
+C 0x7114 0xE09E: golpes del otro jugador
+C 0x7130 0xE071: golpes de este hoyo del jugador que tira
+C 0x7133 0xE09E: golpes del otro jugador
+C 0x713A 0xE0A4: distancia al hoyo del otro
+C 0x7148 0xE071: golpes de este hoyo del jugador que tira
+C 0x714C 0xE09E: golpes del otro jugador
+C 0x7155 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x7164 0xE0AD: parpadeo del rotulo del jugador: bit 0 encendido, bit 1 borrado
+C 0x716A 0xE0AE: cuenta del parpadeo
+C 0x716E 0xE0B0: periodo del parpadeo
+C 0x7175 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x717B 0xE007: direccion pedida: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, impares en diagonal, 8 ninguna
+C 0x7185 0xE0AD: parpadeo del rotulo del jugador: bit 0 encendido, bit 1 borrado
+C 0x718D 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x7192 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x71AE 0xE0A2: los golpes que se permiten: el par mas 7
+C 0x71B1 0xE071: golpes de este hoyo del jugador que tira
+C 0x71BE 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x71C2 0xEE0F: color de la sombra
+C 0x71D3 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x71D6 0xE071: golpes de este hoyo del jugador que tira
+C 0x71E9 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x71EF 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x71FF 0xE06C: columna del hoyo
+C 0x7202 0xE07D: centro del green: columna
+C 0x721C 0xE003: columna del punto
+C 0x721F 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x7222 0xE07C: centro del green: fila
+C 0x723C 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x723F 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x7246 0xE06B: el hoyo: fila (y la columna en 0xE06C)
+C 0x724D 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x7253 0xE07C: centro del green: fila
+C 0x7274 0xE003: columna del punto
+C 0x7299 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x72D9 0xE071: golpes de este hoyo del jugador que tira
+C 0x731E 0xE071: golpes de este hoyo del jugador que tira
+C 0x7326 0xE07E: el par del hoyo
+C 0x732D 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x7336 0xE09E: golpes del otro jugador
+C 0x733A 0xE071: golpes de este hoyo del jugador que tira
+C 0x7348 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x734D 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x736D 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x7370 0xE09D: resultado del otro jugador
+C 0x7385 0xE0A5: la ventaja en match play, sin signo
+C 0x738E 0xE0A5: la ventaja en match play, sin signo
+C 0x73A6 0xE0A2: los golpes que se permiten: el par mas 7
+C 0x73A9 0xE071: golpes de este hoyo del jugador que tira
+C 0x73AF 0xE071: golpes de este hoyo del jugador que tira
+C 0x73B5 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x73BD 0xE07E: el par del hoyo
+C 0x73C1 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x73C5 0xE071: golpes de este hoyo del jugador que tira
+C 0x73CA 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x73DB 0xE074: resultado del jugador que tira: golpes sobre el par, o hoyos ganados
+C 0x740B 0xE800: las alturas de cada paso (0xFF quieta, 0xFE hacia atras)
+C 0x74C7 0xE071: golpes de este hoyo del jugador que tira
+C 0x74E8 0xE09F: estado: 0 honor, 1 quien tira, 2 y 3 en el green, 4 y 5 han acabado, 6 dos jugadores, 7 match play
+C 0x7508 0xE071: golpes de este hoyo del jugador que tira
+C 0x7512 0xEA00: mapa de cuestas del green, 32 por fila
+C 0x7520 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x7535 0xE003: columna del punto
+C 0x756C 0xE07F: puntero a los datos de los hoyos en la ROM
+C 0x757B 0xE07F: puntero a los datos de los hoyos en la ROM
+C 0x759B 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x75B3 0xE003: columna del punto
+C 0x75D4 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x75FE 0xE002: fila del punto que se mira o se pinta (y la columna en 0xE003)
+C 0x7642 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x7650 0xEA00: mapa de cuestas del green, 32 por fila
+C 0x7659 0xE057: columna de la bola
+C 0x766D 0xE092: pasos sobre una cuesta hasta el siguiente tiron
+C 0x767E 0xE090: el efecto: 1 y 2 a la izquierda, 3 recto, 4 y 5 a la derecha, 6 hacia atras
+C 0x7682 0xE08D: 1 si la bola ya ha rebotado en un arbol
+C 0x7687 0xE055: el palo: 1 PT, 2 SW, 3 PW, 4 a 10 los hierros 9 a 3, 11 W5, 12 W3, 13 W1; 15 el putter en el green
+C 0x768F 0xE092: pasos sobre una cuesta hasta el siguiente tiron
+C 0x7699 0xE07D: centro del green: columna
+C 0x769C 0xE057: columna de la bola
+C 0x76A3 0xE07C: centro del green: fila
+C 0x76A6 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x76B2 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x76C3 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x76CD 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x76E7 0xE059: direccion de la bola, 1 a 76 (1 izquierda, 20 arriba, 39 derecha, 58 abajo)
+C 0x76EA 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x76F3 0xE063: -1, 0 o 1: hacia donde va en columnas
+C 0x76F7 0xE057: columna de la bola
+C 0x76FA 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x76FD 0xE064: -1, 0 o 1: hacia donde va en filas (en las lineas, el sentido)
+C 0x7701 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x7CA3 0xE100: puntos del contorno, copiados a RAM
+C 0x7CAF 0xE100: puntos del contorno, copiados a RAM
+C 0x7D2B 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x7D5D 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x7D88 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero
+C 0x7D8B 0xE091: aviso entre rutinas: con boton 2 se vuelve atras; en el agua, ya ha botado; en el green, puede saltar
+C 0x7DC4 0xE901: la tarjeta: 18 hoyos del jugador 1 y, en 0xE913, los del 2
+C 0x7DFC 0xE901: la tarjeta: 18 hoyos del jugador 1 y, en 0xE913, los del 2
+C 0x7E05 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x7E16 0xE09B: la bola del otro jugador (fila, columna)
+C 0x7E5E 0xE082: el hoyo que toca, 19 al acabar
+C 0x7E6B 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x7E6E 0xE099: el mejor resultado de 18 hoyos; empieza en 72
+C 0x7E77 0xE09B: la bola del otro jugador (fila, columna)
+C 0x7E83 0xE056: fila de la bola (y la columna en 0xE057)
+C 0x7E86 0xE09B: la bola del otro jugador (fila, columna)
+C 0x7E95 0xE099: el mejor resultado de 18 hoyos; empieza en 72
+C 0x7EBC 0xE0A9: 0 en los menus: valen los dos mandos a la vez
+C 0x7EC2 0xE008: botones: bit 0 el 1 (espacio, Z, A), bit 1 el 2 (X, B)
+C 0x7EDA 0xE0A9: 0 en los menus: valen los dos mandos a la vez
+C 0x7EE2 0xE07B: contador de uso general: matas del borde, pasos hasta salir del agua, sumas de la tarjeta, bola en el agujero

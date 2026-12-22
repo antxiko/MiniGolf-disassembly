@@ -1,0 +1,11 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+
+0x4011   # INIT, el de la cabecera
+
+# 0x674E escribe `jp 0x6766` en H.KEYI (0xFD9A) y enciende la interrupcion: es la unica del juego.
+0x6766   # la interrupcion
+
+# Dos rutinas a las que no llama nadie: no hay en la ROM ningun salto, call ni puntero a ellas. Se leen como codigo
+# porque lo son: la gemela de 0x467C (enciende un punto en vez de apagarlo) y una que pinta un byte en hexadecimal.
+0x4665   # enciende un punto, sin uso
+0x4795   # un byte en hexadecimal, sin uso
